@@ -172,14 +172,22 @@ function __nc_automations_case_roles_automate($caseId) {
     // Fill client roles.
     $success = $engagementHelper->fillEngagementRoles($caseId);
     if (!$success) {
-      //if automation fails for any reason inform the admin, and log the failure.
-      $warning = 'Could not handle Investor and Awardee Roles automatically for this Engagement Case';
-      CRM_Core_Session::setStatus(
-        E::ts($warning),
-        E::ts('Warning'),
-        'alert'
-      );
-      Civi::log('EngagementCaseAutocomplete')->error($warning . '. CaseId :' . $caseId);
+      // Only log if there are 2+ clients (real failure, not premature call).
+      $clientCount = \Civi\Api4\CaseContact::get(FALSE)
+        ->addSelect('id')
+        ->addWhere('case_id', '=', $caseId)
+        ->execute()
+        ->count();
+      if ($clientCount >= 2) {
+        //if automation fails for any reason inform the admin, and log the failure.
+        $warning = 'Could not handle Investor and Awardee Roles automatically for this Engagement Case';
+        CRM_Core_Session::setStatus(
+          E::ts($warning),
+          E::ts('Warning'),
+          'alert'
+        );
+        Civi::log('EngagementCaseAutocomplete')->error($warning . '. CaseId :' . $caseId);
+      }
     }
   } catch (Exception $e) {
     //log potential errors
