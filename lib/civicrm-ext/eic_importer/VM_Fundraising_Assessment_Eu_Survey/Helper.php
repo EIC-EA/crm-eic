@@ -39,7 +39,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
   protected const CASE_STATUS_TO_CALIBRATE = ['Requested', 'Waiting EU Survey answer'];
 
   /** Relationship type (Individual -> Organization); reads "Founder is" from the organisation. */
-  protected const RELATIONSHIP_A_B = 'Founder of';
+  protected const RELATIONSHIP_A_B = 'EIC_Founder_Of';
 
   /**
    * Survey header => [kind, custom field in EIC_Fundraising_Assessment].
