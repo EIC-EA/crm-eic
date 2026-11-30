@@ -20,6 +20,8 @@ class Mapping implements \CRM_EicImporter_HelperInterface {
     'Company Name:' => 'Company Name',
     "Founder's Primary Contact Email:" => "Founder's Primary Contact Email",
     'Founders primary contact phone number:' => 'Founders primary contact phone number',
+    'EIC project number (under most recent EIC programme, if funded under several)' => 'Project Number',
+    'EIC project acronym (under most recent EIC programme, if funded under several)' => 'Project acronym',
   ];
 
   /**
