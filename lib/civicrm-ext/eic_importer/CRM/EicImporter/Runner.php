@@ -107,11 +107,13 @@ class CRM_EicImporter_Runner {
           'helper' => $current,
           'error' => $e->getMessage(),
         ];
-        \Civi::log()->error('eic_importer: helper {helper} failed on item {line}: {msg}', [
-          'helper' => $current,
-          'line' => $line,
-          'msg' => $e->getMessage(),
-        ]);
+        // Interpolated here: the Drupal log writer does not fill PSR-3 placeholders.
+        \Civi::log()->error(sprintf(
+          'eic_importer: helper %s failed on item %s: %s',
+          $current,
+          $line,
+          $e->getMessage()
+        ));
       }
     }
 

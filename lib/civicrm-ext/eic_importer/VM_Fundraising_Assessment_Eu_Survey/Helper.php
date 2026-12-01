@@ -72,6 +72,35 @@ class Helper implements \CRM_EicImporter_HelperInterface {
   /** @var array<string, array> Option lookups cache. */
   protected array $optionCache = [];
 
+  /** PIC of the current item, used as log prefix. */
+  protected string $logPic = '';
+
+  /**
+   * Log one step of the import on the Civi log channel "eic_importer",
+   * prefixed by the PIC so the operations of one item can be followed with a
+   * grep.
+   *
+   * Placeholders are interpolated here because the Drupal writer used with
+   * userFrameworkLogging does not fill PSR-3 placeholders (it dumps the
+   * context as a print_r array).
+   *
+   * @param string $message
+   *   Message, may contain {placeholders} filled from $context.
+   * @param array $context
+   * @param string $level
+   *   PSR-3 level: debug, info, warning, error.
+   */
+  protected function log(string $message, array $context = [], string $level = 'info'): void {
+    $replace = [];
+    foreach ($context as $key => $value) {
+      $replace['{' . $key . '}'] = is_scalar($value) || $value === NULL || $value instanceof \Stringable
+        ? (string) $value
+        : json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
+    $message = strtr('[VM survey PIC ' . $this->logPic . '] ' . $message, $replace);
+    \Civi::log('eic_importer')->$level($message);
+  }
+
   /**
    * @param array $params
    *
@@ -89,58 +118,93 @@ class Helper implements \CRM_EicImporter_HelperInterface {
     $this->warnings = [];
 
     $pic = $this->value('PIC');
+    $this->logPic = $pic !== '' ? $pic : '(empty)';
+    $this->log('Start item (company "{company}", project "{project}")', [
+      'company' => $this->value('Company Name'),
+      'project' => $this->value('Project Number'),
+    ]);
     if ($pic === '') {
+      $this->log('Rejected: PIC is required', [], 'error');
       throw new \CRM_Core_Exception('PIC is required.');
     }
 
     $result = [];
 
-    // 1. Organisation.
-    $org = $this->processOrganisation($pic, $this->value('Company Name'));
-    $orgId = $org['contact_id'];
-    $params['contact_id'] = $orgId;
-    $result['organisation'] = $org;
+    try {
+      // 1. Organisation.
+      $this->log('Step 1/7 organisation');
+      $org = $this->processOrganisation($pic, $this->value('Company Name'));
+      $orgId = $org['contact_id'];
+      $params['contact_id'] = $orgId;
+      $result['organisation'] = $org;
 
-    // 2. Project.
-    $project = NULL;
-    $projectNumber = $this->value('Project Number');
-    if ($projectNumber !== '') {
-      $project = $this->processProject($orgId, $projectNumber, $this->value('Project acronym'));
-      $params['project_id'] = $project['activity_id'];
-      $result['project'] = $project;
+      // 2. Project.
+      $project = NULL;
+      $projectNumber = $this->value('Project Number');
+      if ($projectNumber !== '') {
+        $this->log('Step 2/7 project {number}', ['number' => $projectNumber]);
+        $project = $this->processProject($orgId, $projectNumber, $this->value('Project acronym'));
+        $params['project_id'] = $project['activity_id'];
+        $result['project'] = $project;
+      }
+      else {
+        $this->log('Step 2/7 project: skipped, no Project Number');
+      }
+
+      // 3. Service request case.
+      $this->log('Step 3/7 service request case');
+      $case = $this->processCase($orgId, $pic, $projectNumber, $project);
+      $params['case_id'] = $case['case_id'];
+      $result['case'] = $case;
+
+      // 4. Founder.
+      $email = $this->value("Founder's Primary Contact Email");
+      if ($email !== '') {
+        $this->log('Step 4/7 founder {email}', ['email' => $email]);
+        $founder = $this->processFounder($orgId, $email, $this->value('Founders primary contact phone number'));
+        $params['founder_contact_id'] = $founder['contact_id'];
+        $result['founder'] = $founder;
+      }
+      else {
+        $this->log('Step 4/7 founder: skipped, no email');
+      }
+
+      // 5. Websites.
+      $website = $this->value('Company Website URL');
+      if ($website !== '') {
+        $result['website'] = $this->processWebsite($orgId, $website, 'Main', TRUE);
+      }
+      $linkedin = $this->value('Company LinkedIn Profile URL');
+      if ($linkedin !== '') {
+        $result['social'] = $this->processWebsite($orgId, $linkedin, 'Social', FALSE);
+      }
+      if ($website === '' && $linkedin === '') {
+        $this->log('Step 5/7 websites: skipped, no URL');
+      }
+
+      // 6. Fundraising assessment answers on the organisation.
+      $this->log('Step 6/7 fundraising assessment');
+      $result['assessment'] = $this->processAssessment($orgId);
+
+      // 7. Answers stored on the case.
+      $this->log('Step 7/7 case answers');
+      $result['case_answers'] = $this->processCaseAnswers($case['case_id']);
+
+      $result['warnings'] = $this->warnings;
+      foreach ($this->warnings as $warning) {
+        $this->log('Warning: {warning}', ['warning' => $warning], 'warning');
+      }
+      $this->log('Done: organisation {org}, case {case}', ['org' => $orgId, 'case' => $case['case_id']]);
+      return $result;
     }
-
-    // 3. Service request case.
-    $case = $this->processCase($orgId, $pic, $projectNumber, $project);
-    $params['case_id'] = $case['case_id'];
-    $result['case'] = $case;
-
-    // 4. Founder.
-    $email = $this->value("Founder's Primary Contact Email");
-    if ($email !== '') {
-      $founder = $this->processFounder($orgId, $email, $this->value('Founders primary contact phone number'));
-      $params['founder_contact_id'] = $founder['contact_id'];
-      $result['founder'] = $founder;
+    catch (\Throwable $e) {
+      $this->log('Failed: {error} ({file}:{line})', [
+        'error' => $e->getMessage(),
+        'file' => basename($e->getFile()),
+        'line' => $e->getLine(),
+      ], 'error');
+      throw $e;
     }
-
-    // 5. Websites.
-    $website = $this->value('Company Website URL');
-    if ($website !== '') {
-      $result['website'] = $this->processWebsite($orgId, $website, 'Main', TRUE);
-    }
-    $linkedin = $this->value('Company LinkedIn Profile URL');
-    if ($linkedin !== '') {
-      $result['social'] = $this->processWebsite($orgId, $linkedin, 'Social', FALSE);
-    }
-
-    // 6. Fundraising assessment answers on the organisation.
-    $result['assessment'] = $this->processAssessment($orgId);
-
-    // 7. Answers stored on the case.
-    $result['case_answers'] = $this->processCaseAnswers($case['case_id']);
-
-    $result['warnings'] = $this->warnings;
-    return $result;
   }
 
   // ---------------------------------------------------------------------
@@ -163,9 +227,11 @@ class Helper implements \CRM_EicImporter_HelperInterface {
       ->first();
 
     if ($existing) {
+      $this->log('Organisation matched: contact {id}', ['id' => $existing['id']]);
       return ['status' => 'matched', 'contact_id' => (int) $existing['id']];
     }
 
+    $this->log('No organisation with this PIC');
     if ($companyName === '') {
       throw new \CRM_Core_Exception("No organisation matches PIC {$pic} and Company Name is empty, cannot create it.");
     }
@@ -175,6 +241,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
       ->addValue($picField, $pic)
       ->execute()
       ->first();
+    $this->log('Organisation created: contact {id} "{name}"', ['id' => $created['id'], 'name' => $companyName]);
     return ['status' => 'created', 'contact_id' => (int) $created['id']];
   }
 
@@ -200,6 +267,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
       ->first();
 
     if ($existing) {
+      $this->log('Project matched: activity {id}', ['id' => $existing['id']]);
       return [
         'status' => 'matched',
         'activity_id' => (int) $existing['id'],
@@ -221,6 +289,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
       $create->addValue("{$group}.Project_Title", $acronym);
     }
     $created = $create->execute()->first();
+    $this->log('Project created: activity {id}', ['id' => $created['id']]);
 
     return [
       'status' => 'created',
@@ -279,15 +348,22 @@ class Helper implements \CRM_EicImporter_HelperInterface {
 
     if ($caseId !== NULL) {
       $outcome = 'matched';
+      $this->log('Case matched: case {id}, status "{status}"', ['id' => $caseId, 'status' => $status]);
       if (in_array($status, self::CASE_STATUS_TO_CALIBRATE, TRUE)) {
         \Civi\Api4\CiviCase::update(FALSE)
           ->addWhere('id', '=', $caseId)
           ->addValue('status_id:name', self::CASE_STATUS_TARGET)
           ->execute();
+        $this->log('Case {id} status changed "{from}" -> "{to}"', [
+          'id' => $caseId,
+          'from' => $status,
+          'to' => self::CASE_STATUS_TARGET,
+        ]);
         $status = self::CASE_STATUS_TARGET;
       }
     }
     else {
+      $this->log('No open {type} case for the organisation, creating it', ['type' => self::CASE_TYPE]);
       $create = \Civi\Api4\CiviCase::create(FALSE)
         ->addValue('case_type_id:name', self::CASE_TYPE)
         ->addValue('contact_id', [$orgId])
@@ -304,6 +380,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
       $caseId = (int) $create->execute()->first()['id'];
       $status = self::CASE_STATUS_TARGET;
       $outcome = 'created';
+      $this->log('Case created: case {id}, status "{status}"', ['id' => $caseId, 'status' => $status]);
     }
 
     // Project fields.
@@ -335,6 +412,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
     $other = $this->value('Other - please specify:');
     $answer = $other !== '' ? $other : $learn;
     if ($answer === '') {
+      $this->log('No "How did you learn" answer');
       return [];
     }
     $this->updateCase($caseId, [self::GROUP_CASE_VM . '.How_did_you_learn_about_Venture_Match_' => $answer]);
@@ -347,6 +425,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
   protected function updateCase(int $caseId, array $values): void {
     $values = array_filter($values, fn($v) => $v !== NULL && $v !== '');
     if (!$values) {
+      $this->log('Case {id}: nothing to update', ['id' => $caseId], 'debug');
       return;
     }
     $update = \Civi\Api4\CiviCase::update(FALSE)->addWhere('id', '=', $caseId);
@@ -354,6 +433,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
       $update->addValue($field, $value);
     }
     $update->execute();
+    $this->log('Case {id} updated: {fields}', ['id' => $caseId, 'fields' => $values]);
   }
 
   // ---------------------------------------------------------------------
@@ -387,8 +467,10 @@ class Helper implements \CRM_EicImporter_HelperInterface {
 
     if ($founderId) {
       $status = 'matched';
+      $this->log('Founder matched by email: contact {id}', ['id' => $founderId]);
     }
     else {
+      $this->log('Founder not found, creating one');
       $founderId = (int) Contact::create(FALSE)
         ->addValue('contact_type', 'Individual')
         ->execute()
@@ -400,6 +482,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
         ->addValue('location_type_id:name', 'Work')
         ->execute();
       $status = 'created';
+      $this->log('Founder created: contact {id}', ['id' => $founderId]);
     }
     $founderId = (int) $founderId;
 
@@ -424,11 +507,14 @@ class Helper implements \CRM_EicImporter_HelperInterface {
         $phoneStatus = 'added';
       }
     }
+    $this->log('Founder {id} phone: {status}', ['id' => $founderId, 'status' => $phoneStatus]);
 
     // Individual (A) is "Founder of" the Organization (B); seen from the
     // organisation the relationship reads "Founder is".
     $relationshipExists = Relationship::get(FALSE)
-      ->addWhere('relationship_type_id:name_a_b', '=', self::RELATIONSHIP_A_B)
+      // ":name" maps to name_a_b for relationship types; ":name_a_b" is not a
+      // valid suffix and silently matches nothing.
+      ->addWhere('relationship_type_id:name', '=', self::RELATIONSHIP_A_B)
       ->addWhere('contact_id_a', '=', $founderId)
       ->addWhere('contact_id_b', '=', $orgId)
       ->selectRowCount()
@@ -438,6 +524,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
       $relationship = 'existing';
     }
     else {
+      $this->log('Founder relationship not found, creating one between person {founder} and org {org}', [ 'founder' => $founderId, 'org' => $orgId ]);
       Relationship::create(FALSE)
         ->addValue('relationship_type_id:name', self::RELATIONSHIP_A_B)
         ->addValue('contact_id_a', $founderId)
@@ -446,6 +533,12 @@ class Helper implements \CRM_EicImporter_HelperInterface {
         ->execute();
       $relationship = 'created';
     }
+    $this->log('Founder {id} relationship {type} with organisation {org}: {status}', [
+      'id' => $founderId,
+      'type' => self::RELATIONSHIP_A_B,
+      'org' => $orgId,
+      'status' => $relationship,
+    ]);
 
     return [
       'status' => $status,
@@ -478,6 +571,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
 
     foreach ($sites as $site) {
       if (strcasecmp(rtrim((string) $site['url'], '/'), rtrim($url, '/')) === 0) {
+        $this->log('Step 5/7 website {type} {url}: already exists', ['type' => $type, 'url' => $url]);
         return 'existing';
       }
     }
@@ -486,6 +580,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
         ->addWhere('id', '=', $sites->first()['id'])
         ->addValue('url', $url)
         ->execute();
+      $this->log('Step 5/7 website {type} updated to {url}', ['type' => $type, 'url' => $url]);
       return 'updated';
     }
     Website::create(FALSE)
@@ -493,6 +588,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
       ->addValue('url', $url)
       ->addValue('website_type_id:name', $type)
       ->execute();
+    $this->log('Step 5/7 website {type} created: {url}', ['type' => $type, 'url' => $url]);
     return 'created';
   }
 
@@ -528,6 +624,10 @@ class Helper implements \CRM_EicImporter_HelperInterface {
         $update->addValue($name, $value);
       }
       $update->execute();
+      $this->log('Organisation {id} assessment updated: {fields}', ['id' => $orgId, 'fields' => $values]);
+    }
+    else {
+      $this->log('No assessment answer to import');
     }
     return $values;
   }
