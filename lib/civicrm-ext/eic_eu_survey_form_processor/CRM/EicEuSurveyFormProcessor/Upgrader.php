@@ -100,6 +100,52 @@ class CRM_EicEuSurveyFormProcessor_Upgrader extends CRM_Extension_Upgrader_Base 
   }
 
   /**
+   * Remove orphaned managed records of the eic_vm_sector_cluster option group.
+   *
+   * If the option group or its values were deleted without their civicrm_managed
+   * rows, CiviCRM believes the entities still exist and never recreates them.
+   * Only rows whose target entity no longer exists are removed. The managed
+   * entities are recreated by the next regular reconcile.
+   *
+   * @return bool
+   *
+   * @throws Exception
+   */
+  public function upgrade_1004(): bool {
+    $log = $this->ctx->log ?? \Civi::log();
+    $log->info('Cleaning orphaned managed records for eic_vm_sector_cluster');
+    try {
+      $managed = \Civi\Api4\Managed::get(FALSE)
+        ->addSelect('id', 'entity_type', 'entity_id')
+        ->addWhere('module', '=', E::LONG_NAME)
+        ->addWhere('name', 'LIKE', 'OptionGroup_eic_vm_sector_cluster%')
+        ->addWhere('entity_type', 'IN', ['OptionGroup', 'OptionValue'])
+        ->execute();
+      $orphans = [];
+      foreach ($managed as $row) {
+        $exists = civicrm_api4($row['entity_type'], 'get', [
+          'checkPermissions' => FALSE,
+          'select' => ['id'],
+          'where' => [['id', '=', $row['entity_id']]],
+        ])->count();
+        if (!$exists) {
+          $orphans[] = $row['id'];
+        }
+      }
+      if ($orphans) {
+        \Civi\Api4\Managed::delete(FALSE)
+          ->addWhere('id', 'IN', $orphans)
+          ->execute();
+        $log->info('Removed ' . count($orphans) . ' orphaned managed records');
+      }
+      return TRUE;
+    } catch (Exception $e) {
+      $log->warning('Cleaning orphaned managed records failed: ' . $e->getMessage());
+      throw $e;
+    }
+  }
+
+  /**
    * Enable one or more extensions by key.
    *
    * @param array $extensions List of extension keys to enable.
