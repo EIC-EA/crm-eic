@@ -82,7 +82,7 @@ return [
     ],        
   ],
   [
-    'name' => 'UFGroup_Custom_EIC_Awardee_Organisation_information_right_UFField_4',
+    'name' => 'UFGroup_Custom_EIC_Awardee_Organisation_information_right_UFField_5',
     'entity' => 'UFField',
     'cleanup' => 'unused',
     'update' => 'unmodified',
@@ -90,7 +90,7 @@ return [
       'version' => 4,
       'values' => [
         'uf_group_id.name' => 'Custom_EIC_Awardee_Organisation_information_right',
-        'field_name:name' => 'EIC_Fundraising_Assessment.Dealroom_Profile',
+        'field_name' => 'EIC_Fundraising_Assessment.Dealroom_Profile',
         'help_post' => 'From the EIC VM Fundraising Assessment EU-Survey.',
         'label' => 'Dealroom Profile',
         'field_type' => 'EIC_Awardee',
