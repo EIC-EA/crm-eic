@@ -6,7 +6,14 @@ cv status
 drush state:set system.maintenance_mode 1
 drush --verbose --debug --yes deploy
 
-# The following command executes functions before DB upgrade and reconcile.
+# The following block executes functions before DB upgrade and reconcile.
+
+# Clean out any relationship that was created using the civicase module
+# We choose to only use entities that are independent from civicase
+drush sql-query "DELETE FROM civicrm_managed WHERE module='civicrm' AND name LIKE 'civicase:rel:%';"
+# Same for activities
+#drush sql-query "DELETE FROM civicrm_managed WHERE module='civicrm' AND name LIKE 'civicase:act:%';"
+
 cv --verbose php:eval 'var_export((new CRM_NcConfig_Upgrader())->beforeUpgradeAndReconcile());'
 
 cv --verbose --no-interaction flush --exclude entities

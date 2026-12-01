@@ -138,14 +138,14 @@ return [
           ],
           'caseRoles' => [
             [
-              'name' => 'Investment Associate',
+              'name' => 'EIC_Investment_Adviser_For',
               'groups' => [
                 'EIC_VentureMatch',
               ],
               'manager' => '1',
             ],
             [
-              'name' => 'Founder of',
+              'name' => 'EIC_Founder_Of',
             ],
           ],
         ],

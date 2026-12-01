@@ -128,7 +128,7 @@ return [
               [
                 'Case_CaseContact_Contact_01_Contact_RelationshipCache_Case_01.near_relation:name',
                 '=',
-                '"Investment Associate"',
+                '"EIC_Investment_Adviser_For"',
               ],
             ],
           ],
