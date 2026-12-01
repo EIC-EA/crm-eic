@@ -66,36 +66,4 @@ return [
       ],
     ],
   ],
-  [
-    'name' => 'UFGroup_VentureMatch_EIC_Awardee_information_UFField_4',
-    'entity' => 'UFField',
-    'cleanup' => 'unused',
-    'update' => 'unmodified',
-    'params' => [
-      'version' => 4,
-      'values' => [
-        'uf_group_id.name' => 'VentureMatch_EIC_Awardee_information',
-        'field_name' => 'url',
-        'website_type_id:name' => 'Work',
-        'label' => E::ts('Website'),
-        'field_type' => 'Contact',
-      ],
-    ],
-  ],
-  [
-    'name' => 'UFGroup_VentureMatch_EIC_Awardee_information_UFField_5',
-    'entity' => 'UFField',
-    'cleanup' => 'unused',
-    'update' => 'unmodified',
-    'params' => [
-      'version' => 4,
-      'values' => [
-        'uf_group_id.name' => 'VentureMatch_EIC_Awardee_information',
-        'field_name' => 'custom_92',
-        'help_post' => E::ts('From the EIC VM Fundraising Assessment EU-Survey.'),
-        'label' => E::ts('Dealroom Profile'),
-        'field_type' => 'EIC_Awardee',
-      ],
-    ],
-  ],
 ];

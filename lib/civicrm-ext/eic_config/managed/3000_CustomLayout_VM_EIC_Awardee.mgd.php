@@ -28,6 +28,10 @@ return [
                 'collapsed' => FALSE,
                 'showTitle' => FALSE,
               ],
+              [
+                'name' => 'core.Website',
+                'title' => E::ts('Website'),
+              ]              
             ],
             [
               [
