@@ -25,7 +25,7 @@ $resolveAssigneeRelationship = static function (string $nameAB, string $directio
 };
 
 // Assignee = the "Investment Associate is" side of the relationship (a_b).
-$investmentAssociateAssignee = $resolveAssigneeRelationship('Investment Associate is', 'a_b');
+$investmentAssociateAssignee = $resolveAssigneeRelationship('EIC_Investment_Adviser_For', 'a_b');
 
 return [
   [
@@ -67,6 +67,8 @@ return [
             'Calibration',
             'Material refinement',
             'Investors Outreach',
+            'Reprioritising',
+            'On_hold',
             'Done',
             'Lost',
           ],

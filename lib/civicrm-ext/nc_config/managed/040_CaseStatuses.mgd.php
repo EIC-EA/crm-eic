@@ -175,6 +175,7 @@ return [
         'value' => '10',
         'name' => 'Waiting EU Survey answer',
         'grouping' => 'Opened',
+        'weight' => 8,
       ],
       'match' => [
         'option_group_id',
@@ -196,6 +197,7 @@ return [
         'value' => '8',
         'name' => 'Planning',
         'grouping' => 'Opened',
+        'weight' => 9,
       ],
       'match' => [
         'option_group_id',
@@ -217,6 +219,7 @@ return [
         'value' => '11',
         'name' => 'Calibration',
         'grouping' => 'Opened',
+        'weight' => 10,
       ],
       'match' => [
         'option_group_id',
@@ -238,6 +241,7 @@ return [
         'value' => '15',
         'name' => 'Material refinement',
         'grouping' => 'Opened',
+        'weight' => 11,
       ],
       'match' => [
         'option_group_id',
@@ -259,6 +263,7 @@ return [
         'value' => '12',
         'name' => 'Investors Outreach',
         'grouping' => 'Opened',
+        'weight' => 12,
       ],
       'match' => [
         'option_group_id',
@@ -267,6 +272,50 @@ return [
       ],
     ],
   ],
+  [
+    'name' => 'OptionGroup_case_status_OptionValue_Reprioritising',
+    'entity' => 'OptionValue',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
+    'params' => [
+      'version' => 4,
+      'values' => [
+        'option_group_id.name' => 'case_status',
+        'label' => 'Reprioritising',
+        'value' => '16',
+        'name' => 'Reprioritising',
+        'grouping' => 'Opened',
+        'weight' => 13,
+      ],
+      'match' => [
+        'option_group_id',
+        'name',
+        'value',
+      ],
+    ],
+  ],
+  [
+    'name' => 'OptionGroup_case_status_OptionValue_On_hold',
+    'entity' => 'OptionValue',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
+    'params' => [
+      'version' => 4,
+      'values' => [
+        'option_group_id.name' => 'case_status',
+        'label' => 'On hold',
+        'value' => '17',
+        'name' => 'On_hold',
+        'grouping' => 'Opened',
+        'weight' => 14,        
+      ],
+      'match' => [
+        'option_group_id',
+        'name',
+        'value',
+      ],
+    ],
+  ],  
   [
     'name' => 'OptionGroup_case_status_OptionValue_Done',
     'entity' => 'OptionValue',
@@ -280,6 +329,7 @@ return [
         'value' => '13',
         'name' => 'Done',
         'grouping' => 'Closed',
+        'weight' => 15,
       ],
       'match' => [
         'option_group_id',
@@ -301,6 +351,7 @@ return [
         'value' => '14',
         'name' => 'Lost',
         'grouping' => 'Closed',
+        'weight' => 16,
       ],
       'match' => [
         'option_group_id',
