@@ -38,7 +38,7 @@ class CRM_NcAutomations_EngagementCaseAutocompleteHelper {
    * @return array
    *   Case clients array.
    */
-  private function getCaseClients(int|string $caseId): array {
+  public function getCaseClients(int|string $caseId): array {
     // Load the case contacts.
     $caseContacts = \Civi\Api4\CaseContact::get(FALSE)
       ->addSelect('*', 'case_id.case_type_id:name', 'contact_id.contact_sub_type')
@@ -105,7 +105,7 @@ class CRM_NcAutomations_EngagementCaseAutocompleteHelper {
    *   The case or NULL if nothing is found.
    */
   public function getCase(int|string $caseId): ?array {
-    return CiviCase::get(TRUE)
+    return CiviCase::get(FALSE)
       ->addSelect('*', 'case_type_id:name', 'custom.*')
       ->addWhere('id', '=', $caseId)
       ->execute()
@@ -126,7 +126,7 @@ class CRM_NcAutomations_EngagementCaseAutocompleteHelper {
     $clients = $this->getCaseClients($caseId);
     if (empty($clients)) {
       // Update the case.
-      $results = CiviCase::update(TRUE)
+      $results = CiviCase::update(FALSE)
         ->addValue('Client_Roles.EIC_Awardee', NULL)
         ->addValue('Client_Roles.Investor', NULL)
         ->addWhere('id', '=', $caseId)
@@ -136,7 +136,7 @@ class CRM_NcAutomations_EngagementCaseAutocompleteHelper {
 
     try {
       // Update the case.
-      $results = CiviCase::update(TRUE)
+      $results = CiviCase::update(FALSE)
         ->addValue('Client_Roles.EIC_Awardee', $clients[self::EIC_AWARDEE])
         ->addValue('Client_Roles.Investor', $clients[self::INVESTOR])
         ->addWhere('id', '=', $caseId)
