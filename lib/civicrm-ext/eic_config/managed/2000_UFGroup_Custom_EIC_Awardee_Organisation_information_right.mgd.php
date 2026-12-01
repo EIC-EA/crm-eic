@@ -79,6 +79,22 @@ return [
         'label' => E::ts('LinkedIn Page'),
         'field_type' => 'Investor',
       ],
-    ],
+    ],        
   ],
+  [
+    'name' => 'UFGroup_Custom_EIC_Awardee_Organisation_information_right_UFField_4',
+    'entity' => 'UFField',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
+    'params' => [
+      'version' => 4,
+      'values' => [
+        'uf_group_id.name' => 'Custom_EIC_Awardee_Organisation_information_right',
+        'field_name:name' => 'EIC_Fundraising_Assessment.Dealroom_Profile',
+        'help_post' => 'From the EIC VM Fundraising Assessment EU-Survey.',
+        'label' => 'Dealroom Profile',
+        'field_type' => 'EIC_Awardee',
+      ],
+    ],
+  ],  
 ];

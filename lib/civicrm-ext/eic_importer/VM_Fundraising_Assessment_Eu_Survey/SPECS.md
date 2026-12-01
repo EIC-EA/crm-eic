@@ -51,13 +51,13 @@ Update the case with the project fields:
 It will be the name of organisation if it is created. It is unused if the organisation already exists.
 
 ### "Founder's Primary Contact Email"
-Use the contact email to find the contact. Create the contact if no match. With the contact matched or created, link the contact to the company using the Relationship "Founder is"
+Use the contact email to find the contact. Create the contact if no match. With the contact matched or created, link the contact to the company using the Relationship "Founder is". The relationship should also be linked to the case that was previously found or created.
 
 ### "Founders primary contact phone number"
 Phone number of the contact that was found or created based on the email
 
 ### "Company Website URL"
-Company website of type "Main"
+Company website of type "Main". If the url does not start with https://, prepend it.
 
 ### "Company LinkedIn Profile URL"
 Found or create organisation website of type "Social"
@@ -102,19 +102,19 @@ Organisation.EIC_Fundraising_AssessmentLink_Financial_Model
 Organisation.EIC_Fundraising_AssessmentLink_Data_Room
 
 ### Date - Filled out (today)
-Organisation.EIC_Fundraising_AssessmentDo not import
+Do not import
 
 ### Multiple Choice Question
 Organisation.EIC_Fundraising_AssessmentPriorities
 
 ### Confirmation that all provided links (Pitch Deck, Financial Model, Data Room) are accessible and do not require further access requests.
-Organisation.EIC_Fundraising_AssessmentDo not import
+Do not import
 
 ### Dealroom Profile Link or Dealroom Company ID (if available)
-Organisation.EIC_Fundraising_AssessmentDealroom_Profile
+Organisation.EIC_Fundraising_Assessment.Dealroom_Profile
 
 ### Country of Incorporation/Primary Operation
-Organisation.EIC_Fundraising_AssessmentCountry_Of_Incorporation
+Organisation.EIC_Fundraising_Assessment.Country_Of_Incorporation
 
 ### How did you learn about Venture Match?
 If "Other - please specify:" is empty

@@ -29,10 +29,16 @@ services:
       - ../lib/civicrm-ext/eic_eu_survey_form_processor:/opt/drupal/civicrm-ext/eic_eu_survey_form_processor:bind
       - ../lib/civicrm-ext/nc_automations:/opt/drupal/civicrm-ext/nc_automations:bind
       - ../lib/civicrm-ext/eic_fp_action_provider:/opt/drupal/civicrm-ext/eic_fp_action_provider:bind
-      - ../lib/civicrm-ext/eic_calculated_fields:/opt/drupal/civicrm-ext/eic_calculated_fields:bind      
+      - ../lib/civicrm-ext/eic_calculated_fields:/opt/drupal/civicrm-ext/eic_calculated_fields:bind
+      - ../lib/civicrm-ext/eic_importer:/opt/drupal/civicrm-ext/eic_importer:bind
       - ../lib/drupal-modules:/opt/drupal/web/modules/custom:bind
       - ../lib/tmp:/opt/drupal/tmp:bind
       - ../lib/config:/opt/drupal/config:bind
+####
+#### Create the "crm-eic-private_files" folder at the same level than the "crm-eic" folder.
+#### It is outside of the code repository by design
+####      
+      - ../../crm-eic-private_files:/opt/drupal/private_files      
     depends_on:
       mysql:
         condition: service_healthy

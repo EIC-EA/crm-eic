@@ -161,7 +161,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
       $email = $this->value("Founder's Primary Contact Email");
       if ($email !== '') {
         $this->log('Step 4/7 founder {email}', ['email' => $email]);
-        $founder = $this->processFounder($orgId, $email, $this->value('Founders primary contact phone number'));
+        $founder = $this->processFounder($orgId, $case['case_id'], $email, $this->value('Founders primary contact phone number'));
         $params['founder_contact_id'] = $founder['contact_id'];
         $result['founder'] = $founder;
       }
@@ -170,7 +170,7 @@ class Helper implements \CRM_EicImporter_HelperInterface {
       }
 
       // 5. Websites.
-      $website = $this->value('Company Website URL');
+      $website = self::withHttps($this->value('Company Website URL'));
       if ($website !== '') {
         $result['website'] = $this->processWebsite($orgId, $website, 'Main', TRUE);
       }
@@ -442,13 +442,15 @@ class Helper implements \CRM_EicImporter_HelperInterface {
 
   /**
    * Find or create the founder by email, add the phone, and link the founder
-   * to the organisation with the "Founder is" relationship.
+   * to the organisation with the "Founder is" relationship, linked to the
+   * case.
    *
    * @return array
    *   ['status' => 'matched'|'created', 'contact_id' => int,
-   *    'phone' => 'added'|'existing'|'none', 'relationship' => 'created'|'existing']
+   *    'phone' => 'added'|'existing'|'none',
+   *    'relationship' => 'created'|'linked'|'existing']
    */
-  protected function processFounder(int $orgId, string $email, string $phone): array {
+  protected function processFounder(int $orgId, int $caseId, string $email, string $phone): array {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
       throw new \CRM_Core_Exception("Invalid founder email: {$email}");
     }
@@ -510,33 +512,14 @@ class Helper implements \CRM_EicImporter_HelperInterface {
     $this->log('Founder {id} phone: {status}', ['id' => $founderId, 'status' => $phoneStatus]);
 
     // Individual (A) is "Founder of" the Organization (B); seen from the
-    // organisation the relationship reads "Founder is".
-    $relationshipExists = Relationship::get(FALSE)
-      // ":name" maps to name_a_b for relationship types; ":name_a_b" is not a
-      // valid suffix and silently matches nothing.
-      ->addWhere('relationship_type_id:name', '=', self::RELATIONSHIP_A_B)
-      ->addWhere('contact_id_a', '=', $founderId)
-      ->addWhere('contact_id_b', '=', $orgId)
-      ->selectRowCount()
-      ->execute()
-      ->count();
-    if ($relationshipExists) {
-      $relationship = 'existing';
-    }
-    else {
-      $this->log('Founder relationship not found, creating one between person {founder} and org {org}', [ 'founder' => $founderId, 'org' => $orgId ]);
-      Relationship::create(FALSE)
-        ->addValue('relationship_type_id:name', self::RELATIONSHIP_A_B)
-        ->addValue('contact_id_a', $founderId)
-        ->addValue('contact_id_b', $orgId)
-        ->addValue('is_active', TRUE)
-        ->execute();
-      $relationship = 'created';
-    }
-    $this->log('Founder {id} relationship {type} with organisation {org}: {status}', [
+    // organisation the relationship reads "Founder is". The relationship is
+    // linked to the service request case.
+    $relationship = $this->linkFounder($founderId, $orgId, $caseId);
+    $this->log('Founder {id} relationship {type} with organisation {org} on case {case}: {status}', [
       'id' => $founderId,
       'type' => self::RELATIONSHIP_A_B,
       'org' => $orgId,
+      'case' => $caseId,
       'status' => $relationship,
     ]);
 
@@ -546,6 +529,62 @@ class Helper implements \CRM_EicImporter_HelperInterface {
       'phone' => $phoneStatus,
       'relationship' => $relationship,
     ];
+  }
+
+  /**
+   * Make sure an active founder relationship exists between the founder and
+   * the organisation, linked to the case.
+   *
+   * - one already linked to this case: kept;
+   * - one not linked to any case: linked to this case;
+   * - otherwise (none, or only linked to other cases): created on this case.
+   *
+   * @return string 'existing'|'linked'|'created'
+   */
+  protected function linkFounder(int $founderId, int $orgId, int $caseId): string {
+    $relationships = Relationship::get(FALSE)
+      ->addSelect('id', 'case_id')
+      // ":name" maps to name_a_b for relationship types; ":name_a_b" is not a
+      // valid suffix and silently matches nothing.
+      ->addWhere('relationship_type_id:name', '=', self::RELATIONSHIP_A_B)
+      ->addWhere('contact_id_a', '=', $founderId)
+      ->addWhere('contact_id_b', '=', $orgId)
+      ->addWhere('is_active', '=', TRUE)
+      ->addOrderBy('id', 'ASC')
+      ->execute();
+
+    $unlinked = NULL;
+    foreach ($relationships as $rel) {
+      if ((int) ($rel['case_id'] ?? 0) === $caseId) {
+        return 'existing';
+      }
+      if (empty($rel['case_id']) && $unlinked === NULL) {
+        $unlinked = (int) $rel['id'];
+      }
+    }
+
+    if ($unlinked !== NULL) {
+      Relationship::update(FALSE)
+        ->addWhere('id', '=', $unlinked)
+        ->addValue('case_id', $caseId)
+        ->execute();
+      $this->log('Founder relationship {rel} linked to case {case}', ['rel' => $unlinked, 'case' => $caseId]);
+      return 'linked';
+    }
+
+    $this->log('Founder relationship not found, creating one between person {founder} and org {org} on case {case}', [
+      'founder' => $founderId,
+      'org' => $orgId,
+      'case' => $caseId,
+    ]);
+    Relationship::create(FALSE)
+      ->addValue('relationship_type_id:name', self::RELATIONSHIP_A_B)
+      ->addValue('contact_id_a', $founderId)
+      ->addValue('contact_id_b', $orgId)
+      ->addValue('case_id', $caseId)
+      ->addValue('is_active', TRUE)
+      ->execute();
+    return 'created';
   }
 
   // ---------------------------------------------------------------------
@@ -780,6 +819,22 @@ class Helper implements \CRM_EicImporter_HelperInterface {
   protected function creatorId(): int {
     $id = (int) \CRM_Core_Session::getLoggedInContactID();
     return $id ?: (int) \CRM_Core_BAO_Domain::getDomain()->contact_id;
+  }
+
+  /**
+   * Prepend "https://" to a URL that does not start with it. A URL given
+   * with "http://" is moved to "https://" rather than getting a double
+   * scheme.
+   */
+  protected static function withHttps(string $url): string {
+    $url = trim($url);
+    if ($url === '' || stripos($url, 'https://') === 0) {
+      return $url;
+    }
+    if (stripos($url, 'http://') === 0) {
+      return 'https://' . substr($url, 7);
+    }
+    return 'https://' . ltrim($url, '/');
   }
 
   protected function value(string $header): string {
