@@ -150,9 +150,59 @@ abstract class BaseImporter
             }
 
         } catch (Throwable $e) {
-            $this->stats->recordError($lineNumber, $pkVal, $e->getMessage());
-            $this->logger->error("  → FAILED: " . $e->getMessage());
+            $message = $this->describeException($e);
+            $this->stats->recordError($lineNumber, $pkVal, $message);
+            $this->logger->error("  → FAILED: " . $message);
         }
+    }
+
+    /**
+     * Build a richer, single-line description of a thrown exception.
+     *
+     * CiviCRM's CRM_Core_Exception carries an error code and an extra-data
+     * array (e.g. ['duplicate_id' => N]) that the plain getMessage() hides.
+     * Surfacing them turns opaque messages like "Duplicate Relationship" into
+     * actionable detail. Subclasses may override describeDomainError() to add
+     * entity-specific context (see ContactImporter).
+     */
+    protected function describeException(Throwable $e): string
+    {
+        $message = $e->getMessage();
+
+        if ($e instanceof CRM_Core_Exception) {
+            $code = $e->getErrorCode();
+            if ($code !== null && $code !== '' && $code !== 0) {
+                $message .= " [code: {$code}]";
+            }
+            $data = $e->getErrorData();
+            if (!empty($data)) {
+                $flat = [];
+                foreach ($data as $k => $v) {
+                    if (is_scalar($v)) {
+                        $flat[] = "{$k}={$v}";
+                    }
+                }
+                if ($flat) {
+                    $message .= " (" . implode(', ', $flat) . ")";
+                }
+            }
+        }
+
+        $domain = $this->describeDomainError($e);
+        if ($domain !== '') {
+            $message .= " | " . $domain;
+        }
+
+        return $message;
+    }
+
+    /**
+     * Hook for subclasses to add entity-specific diagnostics to a failure.
+     * Return '' when there is nothing extra to say.
+     */
+    protected function describeDomainError(Throwable $e): string
+    {
+        return '';
     }
 
     // -------------------------------------------------------------------------
