@@ -92,9 +92,12 @@ main() {
         done
     done
 
-    # State-of-engagement (-soe) imports: program 5 only.
-    for table in "${TABLES[@]}"; do
-        import "$table" 5 "-soe" || failures=$((failures + 1))
+    # State-of-engagement (-soe) imports: same program list. import() warns
+    # and skips when a program has no matching -soe CSV.
+    for program in "${PROGRAMS[@]}"; do
+        for table in "${TABLES[@]}"; do
+            import "$table" "$program" "-soe" || failures=$((failures + 1))
+        done
     done
 
     date
