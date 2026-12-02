@@ -29,7 +29,13 @@ CV_USER="${CV_USER:-admin}"
 
 mkdir -p "$LOG_DIR"
 
-PROGRAMS=(1 5 6 7 13 14 19)
+# Programs come from the command line (e.g. ./import_script.sh 14 19).
+# With no arguments, fall back to the default list below.
+if [[ $# -gt 0 ]]; then
+    PROGRAMS=("$@")
+else
+    PROGRAMS=(1 5 6 7 13 14 19)
+fi
 TABLES=(person organisation project contact consortium)
 
 # --- Import one (table, program, [suffix]) ----------------------------------
