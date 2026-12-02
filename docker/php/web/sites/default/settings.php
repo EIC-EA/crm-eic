@@ -895,6 +895,12 @@ $config['oe_authentication.settings']['assurance_level'] = 'LOW';
 
 $settings["config_sync_directory"]="../config/sync";
 
+// Base URL for Drush CLI (e.g. `drush uli`), so generated links point at the
+// real host instead of the "default" placeholder. Reuses the site base URL.
+if ($base_url = getenv('CIVICRM_UF_BASEURL')) {
+  $settings['uri'] = $base_url;
+}
+
 $config['civicrmtheme.settings']['admin_theme'] = 'claro';
 $config['civicrmtheme.settings']['public_theme'] = 'claro';
 

@@ -274,4 +274,11 @@ class CRM_EicConfig_Upgrader extends CRM_Extension_Upgrader_Base {
     _eic_config_ensure_profile_ufjoins();
     return TRUE;
   }
+
+  /**
+   * Enable eic_importer
+   */
+  public function upgrade_1016(): bool {
+    return $this->enable_extension(['eic_importer']);
+  }  
 }

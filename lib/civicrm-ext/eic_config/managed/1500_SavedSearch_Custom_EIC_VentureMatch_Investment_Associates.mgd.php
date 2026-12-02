@@ -27,7 +27,7 @@ return [
               'groups:name',
               'IN',
               [
-                'Group_Investment_Assoc',
+                'Investment_Assoc',
               ],
             ],
           ],

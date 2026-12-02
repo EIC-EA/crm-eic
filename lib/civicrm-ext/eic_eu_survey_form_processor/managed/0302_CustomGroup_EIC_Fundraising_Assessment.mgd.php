@@ -45,7 +45,7 @@ return [
         'html_type' => 'Select',
         'is_searchable' => TRUE,
         'help_post' => E::ts('From the EIC VM Fundraising Assessment EU-Survey. Distinct from the EU-Survey onboarding Sector.'),
-        'option_group_id.name' => 'eic_vm_sector_cluster',
+        'option_group_id.name' => 'eu_survey_sector',
         'column_name' => 'primary_sector_cluster',
       ],
       'match' => [

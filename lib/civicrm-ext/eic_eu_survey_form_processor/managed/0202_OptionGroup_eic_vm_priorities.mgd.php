@@ -218,4 +218,64 @@ return [
       ],
     ],
   ],
+  [
+    'name' => 'OptionGroup_eic_vm_priorities_OptionValue_Closing_the_Current_Funding_Round',
+    'entity' => 'OptionValue',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
+    'params' => [
+      'version' => 4,
+      'values' => [
+        'option_group_id.name' => 'eic_vm_priorities',
+        'label' => E::ts('Closing the Current Funding Round'),
+        'value' => 'Closing the Current Funding Round',
+        'name' => 'Closing the Current Funding Round',
+      ],
+      'match' => [
+        'option_group_id',
+        'name',
+        'value',
+      ],
+    ],
+  ],
+  [
+    'name' => 'OptionGroup_eic_vm_priorities_OptionValue_Optimizing_Business_Model_Unit_Economics',
+    'entity' => 'OptionValue',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
+    'params' => [
+      'version' => 4,
+      'values' => [
+        'option_group_id.name' => 'eic_vm_priorities',
+        'label' => E::ts('Optimizing Business Model / Unit Economics'),
+        'value' => 'Optimizing Business Model / Unit Economics',
+        'name' => 'Optimizing Business Model / Unit Economics',
+      ],
+      'match' => [
+        'option_group_id',
+        'name',
+        'value',
+      ],
+    ],
+  ],
+  [
+    'name' => 'OptionGroup_eic_vm_priorities_OptionValue_IP_Strategy_Patent_Filing',
+    'entity' => 'OptionValue',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
+    'params' => [
+      'version' => 4,
+      'values' => [
+        'option_group_id.name' => 'eic_vm_priorities',
+        'label' => E::ts('IP Strategy / Patent Filing'),
+        'value' => 'IP Strategy / Patent Filing',
+        'name' => 'IP Strategy / Patent Filing',
+      ],
+      'match' => [
+        'option_group_id',
+        'name',
+        'value',
+      ],
+    ],
+  ],  
 ];

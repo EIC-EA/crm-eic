@@ -160,6 +160,79 @@ class ContactImporter extends BaseImporter
         return MatchResult::found($ids);
     }
     
+    /**
+     * Explain a relationship failure by comparing what the relationship type
+     * requires against the actual contacts involved. Turns a bare
+     * "Invalid Relationship" into e.g.:
+     *   rel=EIC_LEAR_For requires A=Individual/EIC_Registered, B=Organization/EIC_Awardee;
+     *   got A=46#Individual/[] , B=42#Organization/[EIC_Awardee]
+     */
+    protected function describeDomainError(\Throwable $e): string
+    {
+        // Only relationship-related failures are worth annotating here.
+        if (!isset($this->relationship_type_id_name)
+            || $this->contact_id_a <= 0
+            || !isset($this->contact_id_b)) {
+            return '';
+        }
+
+        try {
+            $type = \Civi\Api4\RelationshipType::get(FALSE)
+                ->addSelect('contact_type_a', 'contact_sub_type_a', 'contact_type_b', 'contact_sub_type_b', 'is_active')
+                ->addWhere('name_a_b', '=', $this->relationship_type_id_name)
+                ->setLimit(1)
+                ->execute()
+                ->first();
+
+            if (!$type) {
+                return "relationship type '{$this->relationship_type_id_name}' not found";
+            }
+
+            $a = $this->describeContact($this->contact_id_a);
+            $b = $this->describeContact($this->contact_id_b);
+
+            $reqA = $this->formatTypeReq($type['contact_type_a'] ?? null, $type['contact_sub_type_a'] ?? null);
+            $reqB = $this->formatTypeReq($type['contact_type_b'] ?? null, $type['contact_sub_type_b'] ?? null);
+
+            $note = "rel={$this->relationship_type_id_name}"
+                . (empty($type['is_active']) ? " (INACTIVE)" : "")
+                . " requires A={$reqA}, B={$reqB}; got A={$a}, B={$b}";
+
+            if ($this->project_activity_id !== null) {
+                $note .= "; project_activity_id={$this->project_activity_id}";
+            }
+            return $note;
+        } catch (\Throwable $inner) {
+            // Diagnostics must never mask the original error.
+            return '';
+        }
+    }
+
+    /** Render "id#Type/[subtypes]" for a contact, or "id#(not found)". */
+    private function describeContact(int $contactId): string
+    {
+        $c = \Civi\Api4\Contact::get(FALSE)
+            ->addSelect('contact_type', 'contact_sub_type', 'is_deleted')
+            ->addWhere('id', '=', $contactId)
+            ->setLimit(1)
+            ->execute()
+            ->first();
+
+        if (!$c) {
+            return "{$contactId}#(not found)";
+        }
+        $subs = empty($c['contact_sub_type']) ? '[]' : '[' . implode(',', (array) $c['contact_sub_type']) . ']';
+        $del  = !empty($c['is_deleted']) ? ' DELETED' : '';
+        return "{$contactId}#{$c['contact_type']}/{$subs}{$del}";
+    }
+
+    /** Render the required "Type/subtype" side of a relationship type. */
+    private function formatTypeReq($type, $subType): string
+    {
+        $sub = empty($subType) ? '(any)' : implode(',', (array) $subType);
+        return ($type ?: '(any)') . '/' . $sub;
+    }
+
     protected function getRelationshipTypeNameFromRole(string $role) : string
     {
         $relationship_type_id_name = 'EIC Project member of';
@@ -241,12 +314,17 @@ class ContactImporter extends BaseImporter
                 $this->contact_id_a =  (int) $result->first()['id'];
         }
 
-        if ( $this->contact_id_a == -1 && ( !array_key_exists('e-mail', $row) || $row['e-mail'] == '' ) ) {
+        // Fall back to e-mail ONLY when eu-login did not resolve the individual.
+        // Previously this ran unconditionally and overwrote a good eu-login match
+        // with the e-mail match, which is frequently a *different* contact that
+        // lacks the EIC_Registered sub-type — causing Relationship::create to
+        // reject it as "Invalid Relationship".
+        if ($this->contact_id_a == -1) {
+            if (!array_key_exists('e-mail', $row) || $row['e-mail'] == '') {
                 $fieldMapCheck[] = "Individual not found by eu-login and e-mail is empty ";
                 return $fieldMapCheck;
-        }
-        else
-        {
+            }
+
             $result = \Civi\Api4\Contact::get()
                 ->addSelect('id')
                 ->addWhere('contact_type', '=', 'Individual')
@@ -254,14 +332,14 @@ class ContactImporter extends BaseImporter
                 ->addWhere('is_deleted', '=', false)
                 ->setLimit(1)
                 ->execute();
-            // If the related organisation does not exist, we have an issue
+            // If the related individual does not exist, we have an issue
             if ($result->count() == 0)
             {
                 $fieldMapCheck[] = "Individual not found ".$row['e-mail'];
                 return $fieldMapCheck;
             }
-            else
-                $this->contact_id_a =  (int) $result->first()['id'];
+
+            $this->contact_id_a =  (int) $result->first()['id'];
         }
 
         // $row['PIC']
