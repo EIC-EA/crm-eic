@@ -24,6 +24,9 @@ cv --verbose --no-interaction flush
 cv --verbose php:eval 'var_export(load_civicrm_settings_callback());'
 cv --verbose php:eval 'var_export(load_form_processor_callback());'
 
+# v1.4.0 only - Clean out left over items
+cv api4 RelationshipType.delete '{"where": [["id", "IN", [22, 23, 27, 28]]]}'
+
 cv --verbose --no-interaction flush
 
 drush state:set system.maintenance_mode 0
