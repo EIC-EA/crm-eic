@@ -393,7 +393,7 @@
         }
     ],
     "actions": {
-        "3": {
+        "0": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Get Software Focus",
@@ -616,7 +616,7 @@
                     "type": "XcmGetOrCreate",
                     "configuration": {
                         "xcm_profile": "investor_representative",
-                        "contact_type": "Investor_Representative",
+                        "contact_type": "Individual",
                         "variable_target_1": "",
                         "variable_target_2": ""
                     },
@@ -749,8 +749,8 @@
                 },
                 {
                     "conditional_processing_group": "0",
-                    "title": "Set Investor Representative Contact Subtype",
-                    "name": "set_ir_contact_subtype",
+                    "title": "Set Investor Representative Subtype",
+                    "name": "set_investor_representative_subtype",
                     "type": "SetContactSubType",
                     "configuration": {
                         "contact_sub_type": "Investor_Representative"
@@ -871,7 +871,7 @@
             "type": "XcmGetOrCreate",
             "configuration": {
                 "xcm_profile": "eu_survey_investor",
-                "contact_type": "Investor",
+                "contact_type": "Organization",
                 "variable_target_1": "",
                 "variable_target_2": ""
             },
@@ -1018,28 +1018,6 @@
         "21": {
             "pid": "0",
             "conditional_processing_group": "0",
-            "title": "Set Investor Contact Subtype",
-            "name": "set_investor_contact_subtype",
-            "type": "SetContactSubType",
-            "configuration": {
-                "contact_sub_type": "Investor"
-            },
-            "mapping": {
-                "contact_id": "action.create_or_replace_investor.contact_id"
-            },
-            "condition_configuration": {
-                "name": "ParameterIsNotEmpty",
-                "configuration": [],
-                "parameter_mapping": {
-                    "parameter": "action.create_or_replace_investor.contact_id"
-                },
-                "output_mapping": []
-            },
-            "delay_configuration": ""
-        },
-        "22": {
-            "pid": "0",
-            "conditional_processing_group": "0",
             "title": "Update organisation website",
             "name": "update_organisation_website",
             "type": "CreateUpdateWebsite",
@@ -1060,7 +1038,7 @@
             },
             "delay_configuration": ""
         },
-        "23": {
+        "22": {
             "pid": "0",
             "conditional_processing_group": "1",
             "title": "Link representative with investor",
@@ -1118,6 +1096,28 @@
                     "delay_configuration": ""
                 }
             ]
+        },
+        "23": {
+            "pid": "0",
+            "conditional_processing_group": "0",
+            "title": "Set Investor Subtype",
+            "name": "set_investor_subtype",
+            "type": "SetContactSubType",
+            "configuration": {
+                "contact_sub_type": "Investor"
+            },
+            "mapping": {
+                "contact_id": "action.create_or_replace_investor.contact_id"
+            },
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.create_or_replace_investor.contact_id"
+                },
+                "output_mapping": []
+            },
+            "delay_configuration": ""
         }
     },
     "default_data_inputs": [],
