@@ -36,6 +36,7 @@ function eic_config_civicrm_enable(): void {
   _eic_config_civix_civicrm_enable();
   _eic_config_ensure_dependencies_enabled();
   _eic_config_ensure_components();
+  _eic_config_ensure_dateTimeSettings();
 }
 
 /**
@@ -206,6 +207,28 @@ function _eic_config_set_group_hierarchy(): void {
         ->addWhere('id', '=', $groups[$childName]['id'])
         ->addValue('parents', $parentIds)
         ->execute();
+    }
+  }
+}
+
+function _eic_config_ensure_dateTimeSettings() {
+  $expectedSettings = [
+    'weekBegins' => '1',
+    'dateformatDatetime' => '%E%f %B %Y %H:%M',
+    'dateformatFull' => '%E%f %B %Y',
+    'dateformatPartial' => '%B %Y',
+    'dateformatYear' => '%Y',
+    'dateformatTime' => '%H:%M',
+    'dateInputFormat' => 'dd/mm/yy',
+    'timeInputFormat' => '2',
+    'dateformatshortdate' => '%d/%m/%Y',
+    'dateformatFinancialBatch' => '%d/%m/%Y',
+  ];
+
+  foreach ($expectedSettings as $key => $expectedValue) {
+    $currentValue = \Civi::settings()->get($key);
+    if ($currentValue != $expectedValue) {
+      \Civi::settings()->set($key, $expectedValue);
     }
   }
 }
