@@ -712,6 +712,7 @@ class CRM_NcConfig_GoogleSheetImport {
       return 'Investors: (none)';
     }
 
+    $iaId = $this->findContactByEmail($row["IA's"] ?? NULL);
     $created = [];
     $skipped = [];
 
@@ -734,18 +735,48 @@ class CRM_NcConfig_GoogleSheetImport {
         continue;
       }
 
-      // Create an engagement case with both the investor and the awardee as clients.
-      $newCase = \Civi\Api4\CiviCase::create(FALSE)
-        ->addValue('case_type_id:name', 'eic_engagement')
-        ->addValue('contact_id', [$investor['id'], $awardeeId])
-        ->addValue('subject', "{$investor['display_name']} - {$awardeeName}")
+      // Check if an engagement case already exists for this investor + awardee pair.
+      $existing = \Civi\Api4\CiviCase::get(FALSE)
+        ->addSelect('id')
+        ->addWhere('case_type_id:name', '=', 'eic_engagement')
+        ->addJoin('CaseContact AS ci', 'INNER', ['ci.contact_id', '=', $investor['id']])
+        ->addJoin('CaseContact AS ca', 'INNER', ['ca.contact_id', '=', $awardeeId])
         ->execute()
         ->first();
 
-      // Fill client roles using the automation helper's classification logic.
-      $this->fillEngagementRoles($newCase['id']);
+      if ($existing) {
+        // Update existing case coordinator.
+        if ($iaId !== NULL) {
+          \Civi\Api4\CiviCase::update(FALSE)
+            ->addWhere('id', '=', $existing['id'])
+            ->addValue('creator_id', $iaId)
+            ->execute();
 
-      $created[] = $investorDomain;
+          $coordRelTypeId = \Civi\Api4\RelationshipType::get(FALSE)
+            ->addSelect('id')
+            ->addWhere('name_a_b', '=', 'Case Coordinator is')
+            ->execute()
+            ->first()['id'];
+          \Civi\Api4\Relationship::update(FALSE)
+            ->addWhere('case_id', '=', $existing['id'])
+            ->addWhere('relationship_type_id', '=', $coordRelTypeId)
+            ->addValue('contact_id_b', $iaId)
+            ->execute();
+        }
+        $created[] = $investorDomain . ' (existing)';
+      }
+      else {
+        $createQuery = \Civi\Api4\CiviCase::create(FALSE)
+          ->addValue('case_type_id:name', 'eic_engagement')
+          ->addValue('contact_id', [$investor['id'], $awardeeId])
+          ->addValue('subject', "{$investor['display_name']} - {$awardeeName}");
+        if ($iaId !== NULL) {
+          $createQuery->addValue('creator_id', $iaId);
+        }
+        $newCase = $createQuery->execute()->first();
+        $this->fillEngagementRoles($newCase['id']);
+        $created[] = $investorDomain;
+      }
     }
 
     $lines = [];
