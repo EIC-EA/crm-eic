@@ -664,7 +664,7 @@
             "type": "XcmGetOrCreate",
             "configuration": {
                 "xcm_profile": "eu_survey_investor_representative",
-                "contact_type": "Investor_Representative",
+                "contact_type": "Individual",
                 "variable_target_1": "",
                 "variable_target_2": ""
             },
@@ -872,7 +872,7 @@
             "type": "XcmGetOrCreate",
             "configuration": {
                 "xcm_profile": "eu_survey_investor",
-                "contact_type": "Investor",
+                "contact_type": "Organization",
                 "variable_target_1": "",
                 "variable_target_2": ""
             },
@@ -1482,6 +1482,50 @@
                 "custom_Financial_information_Current_Fund_Size_": "action.consolidation_rules_investor_current_fund_size.keep_maximum_current_fund_size.value"
             },
             "condition_configuration": "",
+            "delay_configuration": ""
+        },
+        "43": {
+            "pid": "0",
+            "conditional_processing_group": "0",
+            "title": "Set Investor Representative Subtype",
+            "name": "set_investor_representative_subtype",
+            "type": "SetContactSubType",
+            "configuration": {
+                "contact_sub_type": "Investor_Representative"
+            },
+            "mapping": {
+                "contact_id": "action.create_or_update_investor_representative.contact_id"
+            },
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.create_or_update_investor_representative.contact_id"
+                },
+                "output_mapping": []
+            },
+            "delay_configuration": ""
+        },
+        "44": {
+            "pid": "0",
+            "conditional_processing_group": "0",
+            "title": "Set Investor Subtype",
+            "name": "set_investor_subtype",
+            "type": "SetContactSubType",
+            "configuration": {
+                "contact_sub_type": "Investor"
+            },
+            "mapping": {
+                "contact_id": "action.create_or_replace_investor.contact_id"
+            },
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.create_or_replace_investor.contact_id"
+                },
+                "output_mapping": []
+            },
             "delay_configuration": ""
         }
     },

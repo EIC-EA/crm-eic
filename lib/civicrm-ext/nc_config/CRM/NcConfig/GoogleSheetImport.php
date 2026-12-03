@@ -64,11 +64,11 @@ class CRM_NcConfig_GoogleSheetImport {
     'Lost - Never heard back' => 'Lost',
     'Lost - WP1' => 'Lost',
     'Lost - WP2' => 'Lost',
-    'Waiting for StartUp Reply' => 'Waiting EU Survey answer',
+    'Waiting for StartUp Reply' => 'Requested',
     'Waiting on Startup / Reprioritising' => 'Reprioritising',
     'WP1 - Support' => 'Material refinement',
     'WP2 - Investor Support' => 'Investors Outreach',
-    'Event Supported' => NULL,
+    'Event Supported' => 'Event Coached',
   ];
 
   /**
