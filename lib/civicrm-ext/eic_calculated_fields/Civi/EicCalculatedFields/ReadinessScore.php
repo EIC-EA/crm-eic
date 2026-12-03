@@ -55,9 +55,9 @@ class ReadinessScore {
    * @param int $contactId
    *   The organisation contact ID.
    */
-  public static function recalculateForContact(int $contactId): void {
+  public static function recalculateForContact(int $contactId): ?int {
     if ($contactId <= 0) {
-      return;
+      return NULL;
     }
 
     // Read the full, persisted record. We read every component (not just the
@@ -65,7 +65,7 @@ class ReadinessScore {
     // produces a correct total.
     $values = self::readValues($contactId);
     if ($values === NULL) {
-      return;
+      return NULL;
     }
 
     $total = 0;
@@ -77,10 +77,12 @@ class ReadinessScore {
     $current = $values[self::prefixed(self::TARGET_FIELD)] ?? NULL;
     if ($current !== NULL && (int) $current === $total) {
       // Already correct; skip the write (and the recursive hook it triggers).
-      return;
+      return $current;
     }
 
     self::writeScore($contactId, $total);
+
+    return $total;
   }
 
   /**
