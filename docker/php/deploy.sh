@@ -13,6 +13,10 @@ drush --verbose --debug --yes deploy
 drush sql-query "DELETE FROM civicrm_managed WHERE module='civicrm' AND name LIKE 'civicase:rel:%';"
 # Same for activities
 #drush sql-query "DELETE FROM civicrm_managed WHERE module='civicrm' AND name LIKE 'civicase:act:%';"
+# Remove form builder forms that were potentially created locally
+mv /opt/drupal/web/sites/default/files/civicrm/ang/ /opt/drupal/web/sites/default/files/civicrm/ang.todelete
+# Kill all SQL queries that could be locked. It could potentially block flush or upgrade:db
+drush sql:query "show processlist"; for i in $( drush sql:query "show processlist" | grep LOCK | cut -f 1 ); do echo "killing $i"; drush sql:query "kill $i"; done; drush sql:query "show processlist"
 
 cv --verbose php:eval 'var_export((new CRM_NcConfig_Upgrader())->beforeUpgradeAndReconcile());'
 
