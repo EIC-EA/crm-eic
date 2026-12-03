@@ -1,7 +1,8 @@
 {
   "patches": {
     "civicrm/civicrm-core": {
-      "CiviCRM Core - ClassScanner index cache fix (backport of upstream PR #37167, not yet released); REMOVE this patch once released.": "./patches/civicrm/classscanner_index_cache_missing_break.patch"
+      "CiviCRM Core - ClassScanner index cache fix (backport of upstream PR #37167, not yet released); REMOVE this patch once released.": "./patches/civicrm/classscanner_index_cache_missing_break.patch",
+      "CiviCRM Core - APIv4/SearchKit: enforce ACL contact cache with JOINs instead of IN subqueries": "./patches/civicrm/core_api4_acl_cache_joins.patch"
     },
     "civicrm-ext/ses": {
       "SES - use the sdk in the ECS container to retrieve the parameters": "./patches/civicrm/ses_aws_alternative_credentials.patch"

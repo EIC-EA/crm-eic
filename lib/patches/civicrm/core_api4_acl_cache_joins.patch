@@ -1,0 +1,195 @@
+--- a/Civi/Api4/Query/Api4SelectQuery.php
++++ b/Civi/Api4/Query/Api4SelectQuery.php
+@@ -56,6 +56,26 @@
+   private $entityAccess = [];
+ 
+   /**
++   * ACL contact-cache joins waiting to be rendered, keyed by the alias of the table they filter.
++   *
++   * @var array[]
++   * @see self::convertAclCacheSubqueries()
++   */
++  private $aclCacheJoins = [];
++
++  /**
++   * Used to create a unique table alias for each ACL contact-cache join
++   * @var int
++   */
++  private $aclCacheJoinSuffix = 0;
++
++  /**
++   * ACL contact-cache operation to join on, keyed by "userId:domainId"
++   * @var string[]
++   */
++  private $aclCacheOperations = [];
++
++  /**
+    * Explicit join currently being processed
+    * @var array
+    */
+@@ -86,6 +106,10 @@
+ 
+     // Add ACLs first to avoid redundant subclauses
+     $this->query->where($this->getAclClause(self::MAIN_TABLE_ALIAS, $this->getEntity(), NULL, $this->getWhere()));
++    // ACL contact-cache lookups on the main table are enforced by joins rather than "IN (SELECT ...)"
++    foreach ($this->getAclCacheJoins(self::MAIN_TABLE_ALIAS) as $aclAlias => $aclJoin) {
++      $this->query->join($aclAlias, $aclJoin);
++    }
+ 
+     // Add required conditions if specified by entity
+     $requiredConditions = CoreUtil::getInfoItem($this->getEntity(), 'where') ?? [];
+@@ -316,6 +340,132 @@
+    * @return array
+    */
+   public function getAclClause(string $tableAlias, string $entityName, ?array $stack = NULL, array $conditions = []): array {
++    return $this->convertAclCacheSubqueries($tableAlias, $this->buildAclClause($tableAlias, $entityName, $stack, $conditions));
++  }
++
++  /**
++   * Replace ACL contact-cache subqueries with references to joined copies of the cache table.
++   *
++   * Core contact ACLs are rendered as `alias`.`col` IN (SELECT contact_id FROM civicrm_acl_contact_cache ...).
++   * Each match is swapped for a check against a joined `civicrm_acl_contact_cache` row, and the join is
++   * queued for the table it filters (rendered by self::getAclCacheJoins()). If the whole clause is
++   * nothing but the cache lookup, an INNER JOIN enforces it and the clause is dropped; otherwise a
++   * LEFT JOIN is used and the clause keeps an IS NOT NULL check so surrounding logic (e.g. "IS NULL OR")
++   * is preserved.
++   *
++   * The join matches the full unique key (domain_id, user_id, contact_id, operation), so it can never
++   * multiply rows. Clauses that don't match the core format (e.g. altered by hooks) are left as-is.
++   *
++   * @param string $tableAlias
++   * @param array $clauses
++   * @return array
++   */
++  private function convertAclCacheSubqueries(string $tableAlias, array $clauses): array {
++    $pattern = '/`' . preg_quote($tableAlias, '/') . '`\.`(\w+)` IN \(SELECT contact_id FROM civicrm_acl_contact_cache WHERE user_id = (\d+) AND domain_id = (\d+)\)/';
++    foreach ($clauses as $fieldName => $clause) {
++      if (!is_string($clause) || !str_contains($clause, 'civicrm_acl_contact_cache')) {
++        continue;
++      }
++      $joins = [];
++      $converted = preg_replace_callback($pattern, function (array $match) use (&$joins): string {
++        $aclAlias = '_acl_contact_cache_' . ++$this->aclCacheJoinSuffix;
++        $joins[$aclAlias] = [
++          'column' => $match[1],
++          'user_id' => (int) $match[2],
++          'domain_id' => (int) $match[3],
++          'side' => 'LEFT',
++        ];
++        return "`$aclAlias`.`contact_id` IS NOT NULL";
++      }, $clause);
++      if (!$joins || $converted === NULL) {
++        continue;
++      }
++      $aclAlias = array_key_first($joins);
++      if (count($joins) === 1 && trim($converted, '() ') === "`$aclAlias`.`contact_id` IS NOT NULL") {
++        $joins[$aclAlias]['side'] = 'INNER';
++        unset($clauses[$fieldName]);
++      }
++      else {
++        $clauses[$fieldName] = $converted;
++      }
++      foreach ($joins as $aclAlias => $join) {
++        $join['operation'] = $this->getAclCacheOperation($join['user_id'], $join['domain_id']);
++        $this->aclCacheJoins[$tableAlias][$aclAlias] = $join;
++      }
++    }
++    return $clauses;
++  }
++
++  /**
++   * Choose which civicrm_acl_contact_cache operation to join on.
++   *
++   * The core subquery matches rows of any operation. CRM_Contact_BAO_Contact_Permission::cache() only
++   * builds 'View' rows if no rows exist for the user yet, so a user may have only 'Edit' rows. 'View'
++   * rows include every contact the user can edit (see CRM_ACL_BAO_ACL), so joining on 'View' when
++   * present, else 'Edit', returns the same contacts while keeping the join unique. If an
++   * aclWhereClause hook makes the two sets inconsistent, the result can only become narrower, never wider.
++   *
++   * @param int $userId
++   * @param int $domainId
++   * @return string
++   */
++  private function getAclCacheOperation(int $userId, int $domainId): string {
++    $key = "$userId:$domainId";
++    if (!isset($this->aclCacheOperations[$key])) {
++      $hasView = \CRM_Core_DAO::singleValueQuery(
++        "SELECT 1 FROM civicrm_acl_contact_cache WHERE domain_id = %1 AND user_id = %2 AND operation = 'View' LIMIT 1",
++        [1 => [$domainId, 'Integer'], 2 => [$userId, 'Integer']]
++      );
++      $this->aclCacheOperations[$key] = $hasView ? 'View' : 'Edit';
++    }
++    return $this->aclCacheOperations[$key];
++  }
++
++  /**
++   * Render (and consume) the queued ACL contact-cache joins for a table alias.
++   *
++   * @param string $tableAlias
++   * @return string[]
++   *   [aclAlias => " INNER|LEFT JOIN civicrm_acl_contact_cache ..."]
++   */
++  private function getAclCacheJoins(string $tableAlias): array {
++    $sql = [];
++    foreach ($this->aclCacheJoins[$tableAlias] ?? [] as $aclAlias => $join) {
++      $sql[$aclAlias] = " {$join['side']} JOIN `civicrm_acl_contact_cache` `$aclAlias` ON "
++        . "`$aclAlias`.`contact_id` = `$tableAlias`.`{$join['column']}`"
++        . " AND `$aclAlias`.`user_id` = {$join['user_id']}"
++        . " AND `$aclAlias`.`domain_id` = {$join['domain_id']}"
++        . " AND `$aclAlias`.`operation` = '{$join['operation']}'";
++    }
++    unset($this->aclCacheJoins[$tableAlias]);
++    return $sql;
++  }
++
++  /**
++   * Render a joined table reference, nesting any ACL contact-cache joins with it.
++   *
++   * Nesting keeps the ACL joins scoped to the table, so e.g. a LEFT JOIN to an entity the user cannot
++   * see still yields NULLs instead of removing the row from the main query.
++   *
++   * @param string $tableExpr
++   * @param string $tableAlias
++   * @return string
++   */
++  private function renderJoinedTable(string $tableExpr, string $tableAlias): string {
++    $aclJoins = implode('', $this->getAclCacheJoins($tableAlias));
++    return $aclJoins ? "($tableExpr `$tableAlias`$aclJoins)" : "$tableExpr `$tableAlias`";
++  }
++
++  /**
++   * Build acl clauses for an entity (as rendered by the BAO, before converting cache subqueries to joins)
++   *
++   * @param string $tableAlias
++   * @param string $entityName
++   * @param array|null $stack
++   * @param array[] $conditions
++   * @return array
++   */
++  private function buildAclClause(string $tableAlias, string $entityName, ?array $stack = NULL, array $conditions = []): array {
+     if (!$this->getCheckPermissions()) {
+       return [];
+     }
+@@ -924,9 +1074,10 @@
+     $tableExpr = $this->openJoin['table'];
+     $subjoinClause = '';
+     foreach ($this->openJoin['subjoins'] as $subjoin) {
+-      $subjoinClause .= " INNER JOIN {$subjoin['table']} `{$subjoin['alias']}` ON (" . implode(' AND ', $subjoin['conditions']) . ")";
++      $subjoinClause .= " INNER JOIN " . $this->renderJoinedTable($subjoin['table'], $subjoin['alias']) . " ON (" . implode(' AND ', $subjoin['conditions']) . ")";
+     }
+-    $this->query->join($tableAlias, "$side JOIN ($tableExpr `$tableAlias`$subjoinClause)\n  ON " . implode("\n  AND ", $conditions));
++    $aclJoinClause = implode('', $this->getAclCacheJoins($tableAlias));
++    $this->query->join($tableAlias, "$side JOIN ($tableExpr `$tableAlias`$aclJoinClause$subjoinClause)\n  ON " . implode("\n  AND ", $conditions));
+     $this->openJoin = NULL;
+   }
+ 
+@@ -947,7 +1098,7 @@
+       ];
+     }
+     else {
+-      $this->query->join($tableAlias, "$side JOIN $tableExpr `$tableAlias`\n  ON " . implode("\n  AND ", $conditions));
++      $this->query->join($tableAlias, "$side JOIN " . $this->renderJoinedTable($tableExpr, $tableAlias) . "\n  ON " . implode("\n  AND ", $conditions));
+     }
+   }
+ 
