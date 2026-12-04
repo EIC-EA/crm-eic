@@ -241,19 +241,27 @@ For each comma-separated investor **domain**:
 
 1. **Find** the investor: `Contact::get WHERE contact_sub_type IN ['Investor'] AND EIC_Organisation_identifiers.Company_Domain_Name = {domain}`
 2. If not found → skipped (reported in output)
-3. **Create** an Engagement case:
+3. **Check for existing case:** `CiviCase::get WHERE case_type_id:name = 'eic_engagement'` joined on `CaseContact` for both the investor and the awardee
+4. **If exists** → update the coordinator:
+   - `CiviCase::update` → `creator_id = IA`
+   - `Relationship::update` on existing "Case Coordinator is" (type 9) relationships → `contact_id_b = IA`
+   - Output shows `(existing)`
+5. **If not found** → create a new case:
 
 ```
 CiviCase::create {
   case_type_id: 'eic_engagement',
   contact_id: [investor_id, awardee_id],  // 2 clients
-  subject: "{Investor Display Name} - {Awardee Display Name}"
+  subject: "{Investor Display Name} - {Awardee Display Name}",
+  creator_id: {IA}  // sets Case Coordinator role (same as UI behaviour)
 }
 ```
 
-4. **Fill client roles** on the case using `CRM_NcAutomations_EngagementCaseAutocompleteHelper::getCaseClients()` which classifies clients by their `contact_sub_type`:
+6. **Fill client roles** on the new case using `CRM_NcAutomations_EngagementCaseAutocompleteHelper::getCaseClients()` which classifies clients by their `contact_sub_type`:
    - `Client_Roles.EIC_Awardee` ← the contact with `EIC_Awardee` subtype
    - `Client_Roles.Investor` ← the contact with `Investor` subtype
+
+> **Case Coordinator:** On creation, `creator_id` is set to the IA — CiviCRM internally assigns the "Case Coordinator" role (identical to UI behaviour). On update of an existing case, both `creator_id` and the existing type-9 relationship records are updated to point to the IA.
 
 ---
 
@@ -275,9 +283,13 @@ CiviCase::create {
 | IA relationship: `contact_a = IA`, `contact_b = awardee` | `EIC_Investment_Adviser_For` has `contact_type_a = Individual` (IA), `contact_type_b = Organization` (Awardee) |
 | Investor lookup by domain + subtype | More reliable than org name; investors identified by their web domain |
 | Engagement case subject uses display_name | Human-readable, not the raw domain |
+| Engagement case dedup by investor + awardee pair | Prevents duplicate cases on re-runs; existing cases get coordinator updated |
+| Engagement case coordinator via `creator_id` | Same as UI behaviour — CiviCRM handles the role assignment internally on create |
+| Existing engagement case: update type-9 relationships | `creator_id` on update doesn't trigger role logic; must update existing "Case Coordinator is" rels directly |
 | Engagement case roles filled explicitly | The `civicrm_post` hook doesn't fire for APIv4 case creation in CLI |
 | `findContactByEmail` helper | Reused in 4 places (calibration, reminder, IA role, checkins) |
 | `getCaseClients()` made public | Avoids reflection; cleaner coupling to the automation helper |
+| `SyncInvestor` action: non-strict mode | Rule engine runs with uid:0; strict-mode API calls fail authorization in CLI |
 
 ## Output Format
 
@@ -300,7 +312,7 @@ Loaded 2 row(s) from GoogleSheet.json
       Reminder: Task created (date=2026-06-10 00:00:00, no IA)
       IA: (email ia@example.com not found)
       LastCheckin: created (2026-06-24 00:00:00, no IA); NextCheckin: created (2026-07-29 00:00:00, no IA)
-    Investors: created [2150.vc, 216capital.vc, 2xn.vc]
+    Investors: created [2150.vc (existing), 216capital.vc, 2xn.vc]
 
 Done — Updated: 2, Skipped: 0, Total: 2
 ```
