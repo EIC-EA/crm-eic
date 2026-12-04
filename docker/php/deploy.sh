@@ -45,9 +45,16 @@ cv api4 -U admin EicImporterCSVPath.put filepath=/opt/drupal/private_files/Expor
 cv php:eval 'CRM_NcConfig_GoogleSheetImport::create()->run();'
 
 
+# Flush the redis cache
+drush php:eval 'print_r(\Drupal\redis\ClientFactory::getClient()->info());'
+drush php:eval '\Drupal\redis\ClientFactory::getClient()->flushAll();'
+drush php:eval 'print_r(\Drupal\redis\ClientFactory::getClient()->info());'
+
 cv --verbose --no-interaction flush
 
 drush state:set system.maintenance_mode 0
+
+drush cache:rebuild
 
 drush status
 drush config:status
