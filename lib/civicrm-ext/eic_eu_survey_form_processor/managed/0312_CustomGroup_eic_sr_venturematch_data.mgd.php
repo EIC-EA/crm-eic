@@ -112,5 +112,29 @@ return [
         'custom_group_id',
       ],
     ],
-  ],  
+  ],
+  [
+    'name' => 'CustomGroup_eic_sr_venturematch_data_CustomField_Days_since_the_last_status_change',
+    'entity' => 'CustomField',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
+    'params' => [
+      'version' => 4,
+      'values' => [
+        'custom_group_id.name' => 'eic_sr_venturematch_data',
+        'name' => 'Days_since_the_last_status_change',
+        'label' => 'Days since the last status change',
+        'data_type:name' => 'Integer',
+        'html_type:name' => 'Single-line input field (text or numeric)',
+        'is_view' => TRUE,
+        'text_length' => 255,
+        'note_columns' => 60,
+        'note_rows' => 4,
+      ],
+      'match' => [
+        'name',
+        'custom_group_id',
+      ],
+    ],
+  ],
 ];
