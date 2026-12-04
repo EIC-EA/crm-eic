@@ -42,12 +42,19 @@ bash -x /opt/drupal/civicrm-ext/eic_import/import_script.sh 14 19
 # v1.4.0 only - EICSRM-300 - Import EU Survey data
 cv api4 -U admin EicImporterCSVPath.put filepath=/opt/drupal/private_files/ExportPIC.csv helpers=VM_Fundraising_Assessment_Eu_Survey_Mapping,VM_Fundraising_Assessment_Eu_Survey
 # v1.4.0 only - EICSRM-296 - Import Google Sheet data
-cv php:eval 'CRM_NcConfig_GoogleSheetImport::create()->run();'
+# cv php:eval 'CRM_NcConfig_GoogleSheetImport::create()->run();'
 
+
+# Flush the redis cache
+drush php:eval 'print_r(\Drupal\redis\ClientFactory::getClient()->info());'
+drush php:eval '\Drupal\redis\ClientFactory::getClient()->flushAll();'
+drush php:eval 'print_r(\Drupal\redis\ClientFactory::getClient()->info());'
 
 cv --verbose --no-interaction flush
 
 drush state:set system.maintenance_mode 0
+
+drush cache:rebuild
 
 drush status
 drush config:status
