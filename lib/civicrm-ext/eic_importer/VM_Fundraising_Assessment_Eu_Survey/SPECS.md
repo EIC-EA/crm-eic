@@ -19,11 +19,10 @@ If no project is found, create a project:
 - EIC_Horizon_Europe_Project_information.Project_Title : "Project Acronym" field value
 
 ### "PIC"
-Used to match an existing organisation using Organisation identifiers/PIC custom field. If there is no matching organisation an new one will be created.
+Used to match an existing organisation using Organisation identifiers/PIC custom field. If there is no matching organisation, a new one organisation of subtype "EIC Organisation" will be created.
 
 If an organisation is created use the following field:
 - EIC_Organisation_identifiers.PIC : "PIC" field
-- 
 
 Find the most recently created case of type "eic_sr_venturematch" where the organisation is the Client and whose status is not closed.
 
