@@ -715,3 +715,5 @@ $civicrm_setting['domain']['import_batch_size'] = 10;
 
 // Send CiviCRM logs to the CMS (Drupal) log
 $civicrm_setting['domain']['userFrameworkLogging'] = 1;
+
+$civicrm_setting['domain']['timeInputFormat'] = '2';
