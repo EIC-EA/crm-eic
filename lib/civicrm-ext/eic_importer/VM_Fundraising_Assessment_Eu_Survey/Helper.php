@@ -27,6 +27,8 @@ use Civi\Api4\Website;
 class Helper implements \CRM_EicImporter_HelperInterface {
 
   protected const CUSTOM_GROUP_ORG_IDS = 'EIC_Organisation_identifiers';
+  /** Contact subtype given to organisations created by this helper. */
+  protected const ORG_SUBTYPE = 'EIC_Organisation';
   protected const GROUP_PROJECT = 'EIC_Horizon_Europe_Project_information';
   protected const GROUP_ASSESSMENT = 'EIC_Fundraising_Assessment';
   protected const GROUP_CASE_AWARDEE = 'EIC_Awardee_information';
@@ -237,11 +239,16 @@ class Helper implements \CRM_EicImporter_HelperInterface {
     }
     $created = Contact::create(FALSE)
       ->addValue('contact_type', 'Organization')
+      ->addValue('contact_sub_type', [self::ORG_SUBTYPE])
       ->addValue('organization_name', $companyName)
       ->addValue($picField, $pic)
       ->execute()
       ->first();
-    $this->log('Organisation created: contact {id} "{name}"', ['id' => $created['id'], 'name' => $companyName]);
+    $this->log('Organisation created: contact {id} "{name}" ({subtype})', [
+      'id' => $created['id'],
+      'name' => $companyName,
+      'subtype' => self::ORG_SUBTYPE,
+    ]);
     return ['status' => 'created', 'contact_id' => (int) $created['id']];
   }
 
