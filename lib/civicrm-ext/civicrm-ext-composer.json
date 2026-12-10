@@ -213,6 +213,19 @@
                     "type": "zip"
                 }
             }
+        },
+        {
+            "name": "usernotification",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/usernotification",
+                "version": "1.0.0",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://lab.civicrm.org/extensions/usernotification/-/archive/1.0.0/usernotification-1.0.0.zip",
+                    "type": "zip"
+                }
+            }
         }
     ]
 }

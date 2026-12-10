@@ -281,4 +281,11 @@ class CRM_EicConfig_Upgrader extends CRM_Extension_Upgrader_Base {
   public function upgrade_1016(): bool {
     return $this->enable_extension(['eic_importer']);
   }  
+
+  /**
+   * Enable eic_importer
+   */
+  public function upgrade_1017(): bool {
+    return $this->enable_extension(['usernotification']);
+  }  
 }

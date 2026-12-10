@@ -150,7 +150,8 @@ RUN	composer require \
 		civicrm-ext/advimportformprocessor \
 		civicrm-ext/xcm \
 		civicrm-ext/advimport \
-		civicrm-ext/signatures
+		civicrm-ext/signatures \
+		civicrm-ext/usernotification
 
 	# Apply patches
 RUN	composer install && \

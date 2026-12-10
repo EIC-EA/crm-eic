@@ -61,6 +61,7 @@
     <ext>de.systopia.signatures</ext>
     <ext>eic_calculated_fields</ext>
     <ext>eic_importer</ext>
+    <ext>usernotification</ext>
   </requires>
   <mixins>
     <mixin>mgd-php@2.0.0</mixin>
