@@ -1,0 +1,8 @@
+name: EIC User management
+description: "User management tools - add a single EU Login user and show contact names on the People page."
+package: EIC
+type: module
+core_version_requirement: ^10.3 || ^11
+dependencies:
+  - cas:cas
+  - oe_authentication:oe_authentication

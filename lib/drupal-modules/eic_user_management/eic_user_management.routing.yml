@@ -1,0 +1,7 @@
+eic_user_management.add_single:
+  path: '/admin/people/create/eulogin-single'
+  defaults:
+    _form: '\Drupal\eic_user_management\Form\AddSingleEuLoginUserForm'
+    _title: 'Add single EU Login user'
+  requirements:
+    _permission: 'administer users'
