@@ -52,12 +52,14 @@ class CRM_CivirulesActions_Contact_SyncInvestor extends CRM_Civirules_Action
         // Get all representatives
         $represenativesWithCustomFields = \Civi\Api4\Contact::get(TRUE)
             ->addSelect('id', 'contact_type', 'contact_sub_type', 'General_Company_Info.Preferred_Stages', 'General_Company_Info.Relevant_Verticals', 'General_Company_Info.Geographical_Focus', 'rep.Investment_Focus.Preferred_Stages', 'rep.Investment_Focus.Relevant_Verticals', 'rep.Investment_Focus.Geographical_Focus', 'rep.contact_sub_type', 'rep.id')
-            ->addJoin('Relationship AS r', 'INNER', ['r.contact_id_b', '=', 'id'])
+            ->addJoin('Relationship AS r', 'INNER', [
+              'r.contact_id_b', '=', 'id',
+              'r.relationship_type_id:name', '=', 'Investor at'
+            ])
             ->addJoin('Contact AS rep', 'INNER', ['rep.id', '=', 'r.contact_id_a'])
             ->addWhere('id', '=', $organizationId)
             ->addWhere('contact_type', '=', 'Organization')
             ->addWhere('contact_sub_type', '=', 'Investor')
-            ->addWhere('rep.contact_sub_type', '=', 'Investor_Representative')
             ->addWhere('r.is_active', '=', TRUE)
             ->execute();
 

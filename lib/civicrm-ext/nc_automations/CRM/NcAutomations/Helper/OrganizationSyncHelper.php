@@ -22,7 +22,6 @@ class CRM_NcAutomations_Helper_OrganizationSyncHelper
         }
 
         return self::$instance[$class];
-
     }
 
     /**
@@ -48,33 +47,32 @@ class CRM_NcAutomations_Helper_OrganizationSyncHelper
             ->addWhere('id', '=', $contactId)
             ->execute()
             ->first();
-        if ($entity['contact_type'] == 'Individual') {
-            $organization = $this->getOrganization($contactId);
-
-            if (!$organization) {
-                return;
-            }
-            $organizationId = $organization['r.contact_id_b'];
+        if ($entity && $entity['contact_type'] == 'Individual') {
+            $organizations = $this->getOrganization($contactId);
         } else {
-            $organizationId = $entity['id'];
+            $organizations = [['r.contact_id_b' => $entity['id']]];
         }
-        if (!$organizationId) {
+        if (!$organizations) {
             \Civi::log('SyncInvestorRepresentativesHelper')->warning("Could not find an associated organization from contact id $contactId");
             return;
         }
 
+      foreach ($organizations as $organization) {
+        $organizationId = $organization['r.contact_id_b'];
         // Get all representatives
         $represenativesWithCustomFields = \Civi\Api4\Contact::get(TRUE)
-            ->addSelect('id', 'contact_type', 'contact_sub_type', 'General_Company_Info.Preferred_Stages', 'General_Company_Info.Relevant_Verticals', 'General_Company_Info.Geographical_Focus', 'rep.Investment_Focus.Preferred_Stages', 'rep.Investment_Focus.Relevant_Verticals', 'rep.Investment_Focus.Geographical_Focus', 'rep.contact_sub_type', 'rep.id')
-            ->addJoin('Relationship AS r', 'INNER', ['r.contact_id_b', '=', 'id'])
-            ->addJoin('Contact AS rep', 'INNER', ['rep.id', '=', 'r.contact_id_a'])
-            ->addWhere('id', '=', $organizationId)
-            ->addWhere('contact_type', '=', 'Organization')
-            ->addWhere('contact_sub_type', '=', 'Investor')
-            ->addWhere('rep.contact_sub_type', '=', 'Investor_Representative')
-            //where the relationship is active otherwise deleted contacts still count
-            ->addWhere('r.is_active', '=', TRUE)
-            ->execute();
+          ->addSelect('id', 'contact_type', 'contact_sub_type', 'General_Company_Info.Preferred_Stages', 'General_Company_Info.Relevant_Verticals', 'General_Company_Info.Geographical_Focus', 'rep.Investment_Focus.Preferred_Stages', 'rep.Investment_Focus.Relevant_Verticals', 'rep.Investment_Focus.Geographical_Focus', 'rep.contact_sub_type', 'rep.id')
+          ->addJoin('Relationship AS r', 'INNER', [
+            'r.contact_id_b', '=', 'id',
+            'r.relationship_type_id:name', '=', 'Investor at'
+          ])
+          ->addJoin('Contact AS rep', 'INNER', ['rep.id', '=', 'r.contact_id_a'])
+          ->addWhere('id', '=', $organizationId)
+          ->addWhere('contact_type', '=', 'Organization')
+          ->addWhere('contact_sub_type', '=', 'Investor')
+          //where the relationship is active otherwise deleted contacts still count
+          ->addWhere('r.is_active', '=', TRUE)
+          ->execute();
 
         // Aggregate values
         $verticals = [];
@@ -84,7 +82,7 @@ class CRM_NcAutomations_Helper_OrganizationSyncHelper
 
         // Update organization with unique values
         $this->updateOrganization($organizationId, $verticals, $geo, $stages);
-
+      }
     }
 
     /**
@@ -97,20 +95,15 @@ class CRM_NcAutomations_Helper_OrganizationSyncHelper
     {
         $organizations = \Civi\Api4\Contact::get(TRUE)
             ->addSelect('id', 'r.contact_id_b')
-            ->addJoin('Relationship AS r', 'INNER', ['r.contact_id_a', '=', 'id'])
+            ->addJoin('Relationship AS r', 'INNER', [
+              'r.contact_id_a', '=', 'id',
+              'r.relationship_type_id:name', '=', 'Investor at',
+            ])
             ->addWhere('id', '=', $representativeId)
             ->addOrderBy('id', 'ASC')
-            ->setLimit(5)
             ->execute();
-// Get the results from the Api4\Generic\Result Class
-        $organizations = $organizations->getArrayCopy();
-        if (empty($organizations)) {
-            //exception
-        }
-        if (sizeof($organizations) > 1) {
-            //exception
-        }
-        return end($organizations);
+        // Get the results from the Api4\Generic\Result Class
+        return $organizations->getArrayCopy();
     }
 
     /*

@@ -20,9 +20,6 @@ class CRM_NcConfig_Upgrader extends CRM_Extension_Upgrader_Base {
     // Static method - can be called from anywhere
     $upgrader = new CRM_NcConfig_Upgrader();
 
-    $upgrader->___upgrade_1005();
-    $upgrader->___upgrade_1011();
-
     // Return success.
     return TRUE;
   }
