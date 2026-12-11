@@ -3,10 +3,11 @@
   <af-entity data="{source: 'New VentureMatch Service Request'}" type="Organization" name="Organization1" label="Organization 1" actions="{create: true, update: true}" security="RBAC" autofill="entity_id" />
   <fieldset af-fieldset="Case1" class="af-container" af-title="Service request">
     <af-field name="subject" defn="{label: 'Subject', input_attrs: {}, afform_default: 'VentureMatch Service Request'}" />
-    <af-field name="eic_sr_venturematch_data.How_did_you_learn_about_Venture_Match_" defn="{label: 'Recommended by', input_attrs: {}}" />
+    <af-field name="eic_sr_venturematch_data.EIC_VentureMatch_Recommended_By:name" defn="{required: true, input_attrs: {}}" />
+    <af-field name="eic_sr_venturematch_data.How_did_you_learn_about_Venture_Match_" defn="{label: 'Other recommended by', input_attrs: {}}" af-if="([[&amp;quot;Case1[0][fields][eic_sr_venturematch_data.EIC_VentureMatch_Recommended_By:name]&amp;quot;,&amp;quot;=&amp;quot;,&amp;quot;\&amp;quot;Other (please specify)\&amp;quot;&amp;quot;]])" af-required="([[&amp;quot;Case1[0][fields][eic_sr_venturematch_data.EIC_VentureMatch_Recommended_By:name]&amp;quot;,&amp;quot;=&amp;quot;,&amp;quot;\&amp;quot;Other (please specify)\&amp;quot;&amp;quot;]])" />
   </fieldset>
   <fieldset af-fieldset="Organization1" class="af-container" af-title="EIC Awardee">
-    <af-field name="id" defn="{label: 'Select the organisation', input_attrs: {}, saved_search: 'EIC_Awardees_organisation'}" />
+    <af-field name="id" defn="{label: 'Select the organisation', input_attrs: {}, saved_search: 'EIC_Awardees_organisation', required: true}" />
   </fieldset>
   <button class="af-button btn btn-primary" crm-icon="fa-check" ng-click="afform.submit()" ng-if="afform.showSubmitButton">Submit</button>
 </af-form>
