@@ -1,6 +1,7 @@
 {
   "patches": {
     "civicrm/civicrm-core": {
+      "CiviCRM Core - Case manager fixes (backport of upstream PR #38007, not yet released); REMOVE this patch once released.": "./patches/civicrm/civicrmcore-case-manager-id-fix-8242fa99dd0f9e3937a5c92f38d1addf61ad92b0.patch",
       "CiviCRM Core - ClassScanner index cache fix (backport of upstream PR #37167, not yet released); REMOVE this patch once released.": "./patches/civicrm/classscanner_index_cache_missing_break.patch",
       "CiviCRM Core - APIv4/SearchKit: enforce ACL contact cache with JOINs instead of IN subqueries": "./patches/civicrm/core_api4_acl_cache_joins.patch"
     },

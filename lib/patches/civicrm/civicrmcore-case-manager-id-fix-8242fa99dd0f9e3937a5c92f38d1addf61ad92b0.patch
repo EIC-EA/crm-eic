@@ -1,0 +1,624 @@
+From 201517a0d2976184c7c5be087fc88f168654431b Mon Sep 17 00:00:00 2001
+From: colemanw <coleman@civicrm.org>
+Date: Tue, 10 Nov 2026 13:33:10 -0500
+Subject: [PATCH 1/5] CiviCase - Fix implicit join on case_manager_id
+
+Fixes dev/core#6916 by registering an Api4 ExtraJoinable on case_manager and switching the SqlRenderer to the standard getExtraJoinSql.
+---
+ .../Subscriber/CaseSchemaMapSubscriber.php    | 10 +++++++++
+ .../Spec/Provider/CaseManagerSpecProvider.php |  9 ++------
+ .../Spec/Provider/CaseRoleSpecProvider.php    |  9 +++-----
+ tests/phpunit/api/v4/Entity/CaseTest.php      | 21 +++++++++++++++++++
+ 4 files changed, 36 insertions(+), 13 deletions(-)
+
+diff --git a/ext/civi_case/Civi/Api4/Event/Subscriber/CaseSchemaMapSubscriber.php b/ext/civi_case/Civi/Api4/Event/Subscriber/CaseSchemaMapSubscriber.php
+index 526af153a852..075662794fac 100644
+--- a/ext/civi_case/Civi/Api4/Event/Subscriber/CaseSchemaMapSubscriber.php
++++ b/ext/civi_case/Civi/Api4/Event/Subscriber/CaseSchemaMapSubscriber.php
+@@ -26,6 +26,16 @@ public function onSchemaBuild(SchemaMapBuildEvent $event): void {
+       ->addCondition('`{target_table}`.`id` = (SELECT `civicrm_case_activity`.`case_id` FROM `civicrm_case_activity` WHERE `civicrm_case_activity`.`activity_id` = `{base_table}`.`id` LIMIT 1)');
+     $table->addTableLink('id', $link);
+ 
++    $caseTable = $schema->getTableByName('civicrm_case');
++    if ($caseTable) {
++      $caseManagerSubquery = \Civi\Api4\Service\Spec\Provider\CaseManagerSpecProvider::getCaseManagerSubquery('`{base_table}`');
++      $caseManagerLink = (new ExtraJoinable('civicrm_contact', 'id', 'case_manager_id'))
++        ->setBaseTable('civicrm_case')
++        ->setJoinType(Joinable::JOIN_TYPE_MANY_TO_ONE)
++        ->addCondition("`{target_table}`.`id` = $caseManagerSubquery");
++      $caseTable->addTableLink('id', $caseManagerLink);
++    }
++
+   }
+ 
+ }
+diff --git a/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseManagerSpecProvider.php b/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseManagerSpecProvider.php
+index 790058de3a21..37e9bda1ac2c 100644
+--- a/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseManagerSpecProvider.php
++++ b/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseManagerSpecProvider.php
+@@ -12,7 +12,6 @@
+ 
+ namespace Civi\Api4\Service\Spec\Provider;
+ 
+-use Civi\Api4\Query\Api4SelectQuery;
+ use Civi\Api4\Service\Spec\FieldSpec;
+ use Civi\Api4\Service\Spec\RequestSpec;
+ 
+@@ -43,7 +42,7 @@ public function modifySpec(RequestSpec $spec) {
+       ->setFkEntity('Contact')
+       ->setInputType('EntityRef')
+       ->setOperators(['=', '!=', 'IN', 'NOT IN', 'IS EMPTY', 'IS NOT EMPTY', 'IS NULL', 'IS NOT NULL'])
+-      ->setSqlRenderer([__CLASS__, 'renderCaseManagerSql']);
++      ->setSqlRenderer(['Civi\Api4\Service\Schema\Joiner', 'getExtraJoinSql']);
+     $spec->addFieldSpec($field);
+   }
+ 
+@@ -61,11 +60,7 @@ public function applies($entity, $action) {
+    *
+    * Mirrors the selection logic in CRM_Case_BAO_Case::getCaseManagerContact().
+    */
+-  public static function renderCaseManagerSql(array $field, Api4SelectQuery $query): string {
+-    // $field['sql_name'] is the alias-qualified `id` column (e.g. `a`.`id`)
+-    // in whatever context this field is being selected from (main entity or a join).
+-    $alias = substr($field['sql_name'], 0, strrpos($field['sql_name'], '.'));
+-
++  public static function getCaseManagerSubquery(string $alias): string {
+     $xmlProcessor = new \CRM_Case_XMLProcessor_Process();
+     $caseTypeNames = \CRM_Case_PseudoConstant::caseType('name');
+ 
+diff --git a/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseRoleSpecProvider.php b/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseRoleSpecProvider.php
+index eb470114ad8b..28a2872f415f 100644
+--- a/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseRoleSpecProvider.php
++++ b/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseRoleSpecProvider.php
+@@ -93,19 +93,16 @@ public static function renderIsMyCaseSql(array $field, Api4SelectQuery $query):
+   }
+ 
+   /**
+-   * Reuses CaseManagerSpecProvider::renderCaseManagerSql() (the per-case-type
++   * Reuses CaseManagerSpecProvider::getCaseManagerSubquery() (the per-case-type
+    * manager-role lookup) rather than duplicating it, wrapping its subquery
+-   * in an equality check against the logged-in user. $field/$query are
+-   * passed straight through: CaseManagerSpecProvider's alias derivation
+-   * only depends on $field['sql_name'], which resolves identically here
+-   * (both fields share `columnName('id')` on the same base Case row).
++   * in an equality check against the logged-in user.
+    */
+   public static function renderIsMyManagedCaseSql(array $field, Api4SelectQuery $query): string {
+     $userID = (int) (\CRM_Core_Session::getLoggedInContactID() ?? 0);
+     if (!$userID) {
+       return '0';
+     }
+-    $managerSql = CaseManagerSpecProvider::renderCaseManagerSql($field, $query);
++    $managerSql = CaseManagerSpecProvider::getCaseManagerSubquery(self::getAlias($field));
+     return "($managerSql = $userID)";
+   }
+ 
+diff --git a/tests/phpunit/api/v4/Entity/CaseTest.php b/tests/phpunit/api/v4/Entity/CaseTest.php
+index 97575debe3cd..daae2e81ad2c 100644
+--- a/tests/phpunit/api/v4/Entity/CaseTest.php
++++ b/tests/phpunit/api/v4/Entity/CaseTest.php
+@@ -91,6 +91,27 @@ public function testCaseManagerId(): void {
+     $this->assertEquals($uid, $result['case_manager_id']);
+   }
+ 
++  public function testCaseManagerImplicitJoinContact(): void {
++    $uid = $this->createLoggedInUser();
++    $userContact = \Civi\Api4\Contact::get(FALSE)->addWhere('id', '=', $uid)->execute()->single();
++    $contactID = $this->createTestRecord('Contact')['id'];
++
++    $case = $this->createTestRecord('Case', [
++      'creator_id' => 'user_contact_id',
++      'contact_id' => $contactID,
++    ]);
++
++    $result = CiviCase::get(FALSE)
++      ->addWhere('id', '=', $case['id'])
++      ->addSelect('case_manager_id', 'case_manager_id.display_name')
++      ->execute()
++      ->single();
++
++    $this->assertEquals($uid, $result['case_manager_id']);
++    $this->assertArrayHasKey('case_manager_id.display_name', $result);
++    $this->assertEquals($userContact['display_name'], $result['case_manager_id.display_name']);
++  }
++
+   public function testCaseManagerIdNullWhenCaseTypeHasNoManagerRole(): void {
+     $uid = $this->createLoggedInUser();
+     $contactID = $this->createTestRecord('Contact')['id'];
+
+From 14012bf5da5d09b1c626092fd39277552343bcfa Mon Sep 17 00:00:00 2001
+From: colemanw <coleman@civicrm.org>
+Date: Tue, 10 Nov 2026 13:34:45 -0500
+Subject: [PATCH 2/5] CiviCase - Fix links for joined case manager contact
+
+Fixes dev/core#6913 by updating the column matching to handle aggregate function expressions.
+---
+ .../SearchDisplay/AbstractRunAction.php       |  9 +-
+ .../api/v4/SearchDisplay/SearchRunTest.php    | 88 +++++++++++++++++++
+ 2 files changed, 93 insertions(+), 4 deletions(-)
+
+diff --git a/ext/search_kit/Civi/Api4/Action/SearchDisplay/AbstractRunAction.php b/ext/search_kit/Civi/Api4/Action/SearchDisplay/AbstractRunAction.php
+index 8f5b37b89dc1..fdec0136618c 100644
+--- a/ext/search_kit/Civi/Api4/Action/SearchDisplay/AbstractRunAction.php
++++ b/ext/search_kit/Civi/Api4/Action/SearchDisplay/AbstractRunAction.php
+@@ -1851,14 +1851,15 @@ protected function addSelectExpression(string $expr): void {
+    * @return string
+    */
+   protected function getJoinFromAlias(string $alias) {
++    $matchedJoin = '';
+     $result = '';
+     foreach ($this->_apiParams['join'] ?? [] as $join) {
+       $joinName = explode(' AS ', $join[0])[1];
+-      if (str_starts_with($alias, $joinName)) {
+-        $parsed = $joinName . '.' . substr($alias, strlen($joinName) + 1);
++      if (str_starts_with($alias, $joinName . '_')) {
+         // Ensure we are using the longest match
+-        if (strlen($parsed) > strlen($result)) {
+-          $result = $parsed;
++        if (strlen($joinName) > strlen($matchedJoin)) {
++          $matchedJoin = $joinName;
++          $result = $joinName . '.' . substr($alias, strlen($joinName) + 1);
+         }
+       }
+     }
+diff --git a/ext/search_kit/tests/phpunit/api/v4/SearchDisplay/SearchRunTest.php b/ext/search_kit/tests/phpunit/api/v4/SearchDisplay/SearchRunTest.php
+index bc1f2ea3d6c4..a81a9b1924c5 100644
+--- a/ext/search_kit/tests/phpunit/api/v4/SearchDisplay/SearchRunTest.php
++++ b/ext/search_kit/tests/phpunit/api/v4/SearchDisplay/SearchRunTest.php
+@@ -794,6 +794,94 @@ public function testRelationshipCacheLinks():void {
+     $this->assertStringContainsString("id={$case['id']}", $result[3]['columns'][1]['links'][3]['url']);
+   }
+ 
++  public function testCaseManagerJoinedContactLinks(): void {
++    $uid = $this->createLoggedInUser();
++    $client = $this->createTestRecord('Contact');
++    $case = $this->createTestRecord('Case', [
++      'creator_id' => 'user_contact_id',
++      'contact_id' => $client['id'],
++    ]);
++
++    $params = [
++      'checkPermissions' => TRUE,
++      'savedSearch' => [
++        'api_entity' => 'Case',
++        'api_params' => [
++          'version' => 4,
++          'select' => [
++            'id',
++            'GROUP_CONCAT(DISTINCT Case_CaseContact_Contact_01_Contact_RelationshipCache_Contact_01.display_name) AS case_manager_name',
++          ],
++          'join' => [
++            [
++              'Contact AS Case_CaseContact_Contact_01',
++              'LEFT',
++              'CaseContact',
++              ['id', '=', 'Case_CaseContact_Contact_01.case_id'],
++            ],
++            [
++              'Contact AS Case_CaseContact_Contact_01_Contact_RelationshipCache_Contact_01',
++              'LEFT',
++              'RelationshipCache',
++              ['Case_CaseContact_Contact_01.id', '=', 'Case_CaseContact_Contact_01_Contact_RelationshipCache_Contact_01.far_contact_id'],
++              ['Case_CaseContact_Contact_01_Contact_RelationshipCache_Contact_01.near_relation:name', '=', '"Homeless Services Coordinator"'],
++              ['Case_CaseContact_Contact_01_Contact_RelationshipCache_Contact_01.case_id', '=', 'id'],
++            ],
++          ],
++          'where' => [['id', '=', $case['id']]],
++          'groupBy' => ['id'],
++        ],
++      ],
++      'display' => [
++        'type' => 'table',
++        'label' => 'testDisplay',
++        'settings' => [
++          'columns' => [
++            [
++              'key' => 'case_manager_name',
++              'label' => 'Case Manager',
++              'type' => 'field',
++              'link' => [
++                'entity' => 'Contact',
++                'action' => 'view',
++                'join' => 'Case_CaseContact_Contact_01_Contact_RelationshipCache_Contact_01',
++              ],
++            ],
++            [
++              'type' => 'buttons',
++              'links' => [
++                [
++                  'entity' => 'Contact',
++                  'action' => 'view',
++                  'join' => 'Case_CaseContact_Contact_01_Contact_RelationshipCache_Contact_01',
++                  'text' => 'View Contact Button',
++                ],
++              ],
++            ],
++            [
++              'type' => 'menu',
++              'links' => [
++                [
++                  'entity' => 'Contact',
++                  'action' => 'view',
++                  'join' => 'Case_CaseContact_Contact_01_Contact_RelationshipCache_Contact_01',
++                  'text' => 'View Contact Menu',
++                ],
++              ],
++            ],
++          ],
++        ],
++      ],
++    ];
++    $result = civicrm_api4('SearchDisplay', 'run', $params);
++    $this->assertNotEmpty($result[0]['columns'][0]['links']);
++    $this->assertStringContainsString("cid=$uid", $result[0]['columns'][0]['links'][0]['url']);
++    $this->assertNotEmpty($result[0]['columns'][1]['links']);
++    $this->assertStringContainsString("cid=$uid", $result[0]['columns'][1]['links'][0]['url']);
++    $this->assertNotEmpty($result[0]['columns'][2]['links']);
++    $this->assertStringContainsString("cid=$uid", $result[0]['columns'][2]['links'][0]['url']);
++  }
++
+   public function testRelatedContactSearch(): void {
+     $this->createTestRecord('CustomGroup', [
+       'extends' => 'Relationship',
+
+From 1afca889597cf5f4fcde1e2b7839d63dc8c032b3 Mon Sep 17 00:00:00 2001
+From: colemanw <coleman@civicrm.org>
+Date: Sun, 15 Nov 2026 23:01:44 -0500
+Subject: [PATCH 3/5] CiviCase - Clear metadata cache when changing case types
+
+Because api4 calc fields are cached in schema map.
+---
+ CRM/Case/BAO/CaseType.php                     |  3 +-
+ .../Spec/Provider/CaseManagerSpecProvider.php |  8 +-
+ tests/phpunit/api/v4/Entity/CaseTest.php      | 78 +++++++++++++++++++
+ 3 files changed, 84 insertions(+), 5 deletions(-)
+
+diff --git a/CRM/Case/BAO/CaseType.php b/CRM/Case/BAO/CaseType.php
+index 66be18fc8e7a..f04dac8f9e6e 100644
+--- a/CRM/Case/BAO/CaseType.php
++++ b/CRM/Case/BAO/CaseType.php
+@@ -470,9 +470,10 @@ public static function self_hook_civicrm_pre(\Civi\Core\Event\PreEvent $event) {
+    */
+   #[CiviEventListener(event: 'hook_civicrm_post::{self}')]
+   public static function self_hook_civicrm_post(\Civi\Core\Event\PostEvent $event) {
+-    // When a caseType is saved or deleted, flush xml and optionGroup cache
++    // When a caseType is saved or deleted, flush xml, optionGroup, and metadata cache
+     CRM_Case_XMLRepository::singleton()->flush();
+     CRM_Core_OptionGroup::flushAll();
++    Civi::cache('metadata')->clear();
+   }
+ 
+   /**
+diff --git a/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseManagerSpecProvider.php b/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseManagerSpecProvider.php
+index 37e9bda1ac2c..9616c79c46e5 100644
+--- a/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseManagerSpecProvider.php
++++ b/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseManagerSpecProvider.php
+@@ -20,10 +20,10 @@
+  *
+  * There's no fixed relationship type for "case manager" - each CaseType's
+  * XML definition (<CaseRoles>) declares which relationship type/direction
+- * plays that role, so it can't be expressed as a plain DB join. This
+- * provider resolves the per-case-type role via
+- * CRM_Case_XMLProcessor_Process::getCaseManagerRoleId() once per query and
+- * bakes the result into a CASE-driven correlated subquery.
++ * plays that role, so it can't be expressed as a plain DB join. Instead,
++ * CaseSchemaMapSubscriber bakes getCaseManagerSubquery() into the cached
++ * APIv4 schema map (which is cleared when case types or relationship types
++ * are saved or deleted).
+  *
+  * @service
+  * @internal
+diff --git a/tests/phpunit/api/v4/Entity/CaseTest.php b/tests/phpunit/api/v4/Entity/CaseTest.php
+index daae2e81ad2c..c5a89e3b6c53 100644
+--- a/tests/phpunit/api/v4/Entity/CaseTest.php
++++ b/tests/phpunit/api/v4/Entity/CaseTest.php
+@@ -168,6 +168,84 @@ public function testCaseManagerIdNullWhenCaseTypeHasNoManagerRole(): void {
+     $this->assertNull($result['case_manager_id']);
+   }
+ 
++  public function testCaseManagerIdUpdatesWhenCaseTypeManagerRoleChanges(): void {
++    $uid = $this->createLoggedInUser();
++    $client = $this->createTestRecord('Contact');
++    $otherManager = $this->createTestRecord('Contact', [
++      'contact_type' => 'Organization',
++      'organization_name' => 'Org Manager',
++    ]);
++
++    $definition = [
++      'activityTypes' => [
++        ['name' => 'Open Case', 'max_instances' => 1],
++        ['name' => 'Follow up'],
++      ],
++      'activitySets' => [
++        [
++          'name' => 'standard_timeline',
++          'label' => 'Standard Timeline',
++          'timeline' => 1,
++          'activityTypes' => [
++            ['name' => 'Open Case', 'status' => 'Completed'],
++          ],
++        ],
++      ],
++      'caseRoles' => [
++        ['name' => 'Parent of', 'creator' => 1, 'manager' => 1],
++        ['name' => 'Employer of'],
++      ],
++    ];
++
++    $caseType = $this->createTestRecord('CaseType', [
++      'title' => 'Test Case Type Role Change',
++      'name' => 'test_case_type_role_change',
++      'definition' => $definition,
++    ]);
++
++    $case = $this->createTestRecord('Case', [
++      'case_type_id' => $caseType['id'],
++      'creator_id' => 'user_contact_id',
++      'contact_id' => $client['id'],
++    ]);
++
++    $employeeRelType = RelationshipType::get(FALSE)
++      ->addWhere('name_a_b', '=', 'Employee of')
++      ->execute()
++      ->single();
++
++    $this->createTestRecord('Relationship', [
++      'contact_id_a' => $client['id'],
++      'contact_id_b' => $otherManager['id'],
++      'relationship_type_id' => $employeeRelType['id'],
++      'case_id' => $case['id'],
++    ]);
++
++    $result = CiviCase::get(FALSE)
++      ->addWhere('id', '=', $case['id'])
++      ->addSelect('case_manager_id')
++      ->execute()
++      ->single();
++    $this->assertSame($uid, $result['case_manager_id']);
++
++    // Switch the manager role on the case type; metadata cache should be invalidated.
++    $definition['caseRoles'] = [
++      ['name' => 'Parent of', 'creator' => 1],
++      ['name' => 'Employer of', 'manager' => 1],
++    ];
++    \Civi\Api4\CaseType::update(FALSE)
++      ->addWhere('id', '=', $caseType['id'])
++      ->addValue('definition', $definition)
++      ->execute();
++
++    $updatedResult = CiviCase::get(FALSE)
++      ->addWhere('id', '=', $case['id'])
++      ->addSelect('case_manager_id')
++      ->execute()
++      ->single();
++    $this->assertSame($otherManager['id'], $updatedResult['case_manager_id']);
++  }
++
+   public function testCaseRoleFieldsForCaseManager(): void {
+     $uid = $this->createLoggedInUser();
+     $contactID = $this->createTestRecord('Contact')['id'];
+
+From d8eed2cc645d15046d03639f66a4c646a6a5f5a5 Mon Sep 17 00:00:00 2001
+From: colemanw <coleman@civicrm.org>
+Date: Fri, 20 Nov 2026 10:11:49 -0500
+Subject: [PATCH 4/5] CiviCase - Guard against errors when reading caseManager
+ from xml
+
+---
+ .../Service/Spec/Provider/CaseManagerSpecProvider.php | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseManagerSpecProvider.php b/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseManagerSpecProvider.php
+index 9616c79c46e5..4052a3e184da 100644
+--- a/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseManagerSpecProvider.php
++++ b/ext/civi_case/Civi/Api4/Service/Spec/Provider/CaseManagerSpecProvider.php
+@@ -66,7 +66,16 @@ public static function getCaseManagerSubquery(string $alias): string {
+ 
+     $whenClauses = [];
+     foreach ($caseTypeNames as $caseTypeId => $caseTypeName) {
+-      $managerRoleId = $xmlProcessor->getCaseManagerRoleId($caseTypeName);
++      try {
++        $managerRoleId = $xmlProcessor->getCaseManagerRoleId($caseTypeName);
++      }
++      catch (\Throwable $e) {
++        \Civi::log()->warning('Failed to load CaseType XML for {caseType}: {message}', [
++          'caseType' => $caseTypeName,
++          'message' => $e->getMessage(),
++        ]);
++        continue;
++      }
+       if (empty($managerRoleId)) {
+         continue;
+       }
+
+From 90daed64ffdc7e12a45f4522fc886eff6cbd1bd0 Mon Sep 17 00:00:00 2001
+From: colemanw <coleman@civicrm.org>
+Date: Fri, 20 Nov 2026 10:15:24 -0500
+Subject: [PATCH 5/5] Api4 - Fix ACL deduping of ExtraJoinable entities
+
+---
+ Civi/Api4/Query/Api4SelectQuery.php      |   5 +-
+ tests/phpunit/api/v4/Entity/CaseTest.php | 130 ++++++++++++++++++++++-
+ 2 files changed, 133 insertions(+), 2 deletions(-)
+
+diff --git a/Civi/Api4/Query/Api4SelectQuery.php b/Civi/Api4/Query/Api4SelectQuery.php
+index 601b861fdf24..b3edeabbe536 100644
+--- a/Civi/Api4/Query/Api4SelectQuery.php
++++ b/Civi/Api4/Query/Api4SelectQuery.php
+@@ -13,6 +13,7 @@
+ 
+ use Civi\API\Exception\UnauthorizedException;
+ use Civi\Api4\Service\Schema\Joinable\CustomGroupJoinable;
++use Civi\Api4\Service\Schema\Joinable\ExtraJoinable;
+ use Civi\Api4\Service\Schema\Joiner;
+ use Civi\Api4\Utils\FormattingUtil;
+ use Civi\Api4\Utils\CoreUtil;
+@@ -946,7 +947,9 @@ protected function autoJoinFK($key) {
+         if (!$virtualField) {
+           $conditions = $link->getConditionsForJoin($baseTableAlias, $tableAlias, $this->openJoin);
+           if ($joinEntity) {
+-            $aclStack = [
++            // ExtraJoinable uses custom join conditions rather than direct column equality,
++            // so its base column cannot be used to dedupe ACL clauses with the target entity.
++            $aclStack = $link instanceof ExtraJoinable ? [] : [
+               $joinTreeNode['#path'] . $link->getBaseColumn(),
+               $joinTreeNode[$joinName]['#path'] . $link->getTargetColumn(),
+             ];
+diff --git a/tests/phpunit/api/v4/Entity/CaseTest.php b/tests/phpunit/api/v4/Entity/CaseTest.php
+index c5a89e3b6c53..8ccdd1742664 100644
+--- a/tests/phpunit/api/v4/Entity/CaseTest.php
++++ b/tests/phpunit/api/v4/Entity/CaseTest.php
+@@ -24,17 +24,28 @@
+ use Civi\Api4\Activity;
+ use Civi\Api4\CaseActivity;
+ use Civi\Api4\CiviCase;
++use Civi\Api4\Contact;
+ use Civi\Api4\EntityTag;
+ use Civi\Api4\Relationship;
+ use Civi\Api4\RelationshipType;
++use Civi\Test\ACLPermissionTrait;
++use Civi\Test\HookInterface;
+ 
+ /**
+  * @group headless
+  */
+-class CaseTest extends Api4TestBase {
++class CaseTest extends Api4TestBase implements HookInterface {
++
++  use ACLPermissionTrait;
+ 
+   protected ?array $enableComponents = ['CiviCase'];
+ 
++  public function tearDown(): void {
++    \CRM_Utils_Hook::singleton()->reset();
++    \CRM_Core_Config::singleton()->userPermissionClass->permissions = NULL;
++    parent::tearDown();
++  }
++
+   public function testGetFields(): void {
+     $fields = CiviCase::getFields(FALSE)
+       ->setAction('create')
+@@ -246,6 +257,123 @@ public function testCaseManagerIdUpdatesWhenCaseTypeManagerRoleChanges(): void {
+     $this->assertSame($otherManager['id'], $updatedResult['case_manager_id']);
+   }
+ 
++  public function testCaseManagerPermissionsAndAcl(): void {
++    $this->createLoggedInUser();
++    $client = $this->createTestRecord('Contact', [
++      'contact_type' => 'Individual',
++      'first_name' => 'Case',
++      'last_name' => 'Client',
++    ]);
++    $manager = $this->createTestRecord('Contact', [
++      'contact_type' => 'Individual',
++      'first_name' => 'Case',
++      'last_name' => 'Manager',
++    ]);
++
++    $case = $this->createTestRecord('Case', [
++      'creator_id' => $manager['id'],
++      'contact_id' => $client['id'],
++    ]);
++
++    \CRM_Core_Config::singleton()->userPermissionClass->permissions = [
++      'access CiviCRM',
++      'access all cases and activities',
++      'view all contacts',
++    ];
++
++    $result = CiviCase::get()
++      ->addWhere('id', '=', $case['id'])
++      ->addSelect('case_manager_id', 'case_manager_id.display_name')
++      ->execute()
++      ->single();
++    $this->assertSame($manager['id'], $result['case_manager_id']);
++    $this->assertSame($manager['display_name'], $result['case_manager_id.display_name']);
++
++    // Trashed manager should be NULL unless user has 'access deleted contacts'.
++    Contact::delete(FALSE)
++      ->addWhere('id', '=', $manager['id'])
++      ->setUseTrash(TRUE)
++      ->execute();
++
++    $trashedResult = CiviCase::get()
++      ->addWhere('id', '=', $case['id'])
++      ->addSelect('case_manager_id', 'case_manager_id.display_name')
++      ->execute()
++      ->single();
++    $this->assertNull($trashedResult['case_manager_id']);
++    $this->assertNull($trashedResult['case_manager_id.display_name']);
++
++    \CRM_Core_Config::singleton()->userPermissionClass->permissions[] = 'access deleted contacts';
++    $withDeletedPermResult = CiviCase::get()
++      ->addWhere('id', '=', $case['id'])
++      ->addSelect('case_manager_id', 'case_manager_id.display_name')
++      ->execute()
++      ->single();
++    $this->assertSame($manager['id'], $withDeletedPermResult['case_manager_id']);
++    $this->assertSame($manager['display_name'], $withDeletedPermResult['case_manager_id.display_name']);
++
++    // Restore manager and test contact ACL hiding the manager contact.
++    Contact::update(FALSE)
++      ->addWhere('id', '=', $manager['id'])
++      ->addValue('is_deleted', FALSE)
++      ->execute();
++
++    \CRM_Core_Config::singleton()->userPermissionClass->permissions = [
++      'access CiviCRM',
++      'access all cases and activities',
++    ];
++    \CRM_ACL_BAO_Cache::resetCache();
++    $this->allowedContacts = [$client['id']];
++    \CRM_Utils_Hook::singleton()->setHook('civicrm_aclWhereClause', [$this, 'aclWhereMultipleContacts']);
++
++    $aclHiddenResult = CiviCase::get()
++      ->addWhere('id', '=', $case['id'])
++      ->addSelect('case_manager_id', 'case_manager_id.display_name')
++      ->execute()
++      ->single();
++    $this->assertNull($aclHiddenResult['case_manager_id']);
++    $this->assertNull($aclHiddenResult['case_manager_id.display_name']);
++
++    \CRM_ACL_BAO_Cache::resetCache();
++    unset(\Civi::$statics['CRM_Contact_BAO_Contact_Permission']);
++    $this->allowedContacts = [$client['id'], $manager['id']];
++    $aclAllowedResult = CiviCase::get()
++      ->addWhere('id', '=', $case['id'])
++      ->addSelect('case_manager_id', 'case_manager_id.display_name')
++      ->execute()
++      ->single();
++    $this->assertSame($manager['id'], $aclAllowedResult['case_manager_id']);
++    $this->assertSame($manager['display_name'], $aclAllowedResult['case_manager_id.display_name']);
++  }
++
++  public function testCaseManagerSubqueryIgnoresUnparseableCaseTypeXml(): void {
++    $uid = $this->createLoggedInUser();
++    $client = $this->createTestRecord('Contact');
++    $case = $this->createTestRecord('Case', [
++      'creator_id' => 'user_contact_id',
++      'contact_id' => $client['id'],
++    ]);
++
++    $badCaseType = $this->createTestRecord('CaseType', [
++      'title' => 'Broken XML Case Type',
++      'name' => 'broken_xml_case_type',
++    ]);
++    // Write malformed XML directly so it bypasses CaseType BAO serialization.
++    \CRM_Core_DAO::executeQuery(
++      'UPDATE civicrm_case_type SET definition = %1 WHERE id = %2',
++      [1 => ['<CaseType><broken', 'String'], 2 => [$badCaseType['id'], 'Integer']]
++    );
++    \CRM_Case_XMLRepository::singleton()->flush();
++    \Civi::cache('metadata')->clear();
++
++    $result = CiviCase::get(FALSE)
++      ->addWhere('id', '=', $case['id'])
++      ->addSelect('case_manager_id', 'case_manager_id.display_name')
++      ->execute()
++      ->single();
++    $this->assertSame($uid, $result['case_manager_id']);
++  }
++
+   public function testCaseRoleFieldsForCaseManager(): void {
+     $uid = $this->createLoggedInUser();
+     $contactID = $this->createTestRecord('Contact')['id'];
