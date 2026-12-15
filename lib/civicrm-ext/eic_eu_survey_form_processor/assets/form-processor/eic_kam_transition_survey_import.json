@@ -1,0 +1,1379 @@
+{
+    "title": "EIC KAM Transition Survey Import",
+    "name": "eic_kam_transition_survey_import",
+    "is_active": "1",
+    "description": "This FormProcessor ingests the EU Survey EIC Onboarding survey for the KAM TRANSITION scheme. It is scheme-specific: other schemes have their own onboarding surveys with different questions, so each scheme has its own survey-import FormProcessor. (The Company Import and Individual Import FormProcessors, by contrast, are common across all schemes.)\r\n\r\nIt creates ......",
+    "output_handler": "OutputAllActionOutput",
+    "output_handler_configuration": [],
+    "enable_default_data": "0",
+    "default_data_output_configuration": [],
+    "calculation_output_configuration": [],
+    "permission": "",
+    "inputs": [
+        {
+            "weight": "1",
+            "include_formatted_params": "0",
+            "title": "Project Name",
+            "name": "project_name",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "2",
+            "include_formatted_params": "0",
+            "title": "Project Coordinator Organisation Name",
+            "name": "project_coordinator_organisation_name",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "3",
+            "include_formatted_params": "0",
+            "title": "EIC Project Acronym",
+            "name": "project_acronym",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": [],
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "4",
+            "include_formatted_params": "0",
+            "title": "Project Website",
+            "name": "project_website",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": [],
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "5",
+            "include_formatted_params": "0",
+            "title": "Project sector",
+            "name": "project_sector",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "6",
+            "include_formatted_params": "0",
+            "title": "Does your organisation plan to apply for EIC Accelerator based on its results?",
+            "name": "survey_plan_to_apply_for_eic_accelerator",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "7",
+            "include_formatted_params": "0",
+            "title": "Does your organisation need strategic guidance on its value proposition, business model, or commercialisation strategy?",
+            "name": "survey_need_strategic_guidance",
+            "type": "Boolean",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "return_as": "boolean"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "8",
+            "include_formatted_params": "0",
+            "title": "If yes, what is your main challenge?",
+            "name": "survey_main_challenge",
+            "type": "Text",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": [],
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "9",
+            "include_formatted_params": "0",
+            "title": "Please describe your main challenge",
+            "name": "survey_main_challenge_description",
+            "type": "Text",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": [],
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "10",
+            "include_formatted_params": "0",
+            "title": "Does your organisation need structured support to accelerate the transition of your technology from research to commercial validation?",
+            "name": "survey_need_structured_support",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "10",
+            "include_formatted_params": "0",
+            "title": "Is there a need within the consortium to build the knowledge and commercial understanding needed to bring deep-tech innovations to the market?",
+            "name": "survey_need_to_build_knowledgde",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "10",
+            "include_formatted_params": "0",
+            "title": "Does your team need advice on patents, IP strategy, or protecting the technology?",
+            "name": "survey_need_advice_on_patents",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "11",
+            "include_formatted_params": "0",
+            "title": "Are you fundraising within the next 18 months?",
+            "name": "survey_fundraising_within_next_18_months",
+            "type": "Boolean",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "return_as": "boolean"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "12",
+            "include_formatted_params": "0",
+            "title": "Are you fundraising within:",
+            "name": "survey_fundraising_within",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "13",
+            "include_formatted_params": "0",
+            "title": "What fundraising support do you need most?",
+            "name": "survey_support_fundraising",
+            "type": "Text",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": [],
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "14",
+            "include_formatted_params": "0",
+            "title": "Is your organisation actively seeking corporate or industrial partners?",
+            "name": "survey_actively_seeking_corporate_industrial_partners",
+            "type": "Boolean",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "return_as": "boolean"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "15",
+            "include_formatted_params": "0",
+            "title": "What type of partner are you targeting?",
+            "name": "survey_what_type_of_partner_are_you_targeting",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": [],
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "16",
+            "include_formatted_params": "0",
+            "title": "Is your organisation exploring public procurement opportunities or looking to sell innovative solutions to public buyers?",
+            "name": "survey_exploring_public_procurement_opportunities",
+            "type": "Boolean",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "return_as": "boolean"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "17",
+            "include_formatted_params": "0",
+            "title": "Where are you in the process?",
+            "name": "survey_where_are_you_in_the_process",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "18",
+            "include_formatted_params": "0",
+            "title": "Are you planning to expand internationally in the next 18 months?",
+            "name": "survey_plan_to_expand_internationally_within_next_18_months",
+            "type": "Boolean",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "return_as": "boolean"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "19",
+            "include_formatted_params": "0",
+            "title": "Which markets?",
+            "name": "survey_expansion_markets",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": [],
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "20",
+            "include_formatted_params": "0",
+            "title": "What is your main barrier?",
+            "name": "survey_expansion_main_barrier",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": [],
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "21",
+            "include_formatted_params": "0",
+            "title": "Are you planning to participate in International trade fairs in the next 12 months?",
+            "name": "survey_plan_to_participate_in_international_trade_fairs_within_next_12_months",
+            "type": "Boolean",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "return_as": "boolean"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "22",
+            "include_formatted_params": "0",
+            "title": "Which region?",
+            "name": "survey_international_trade_fairs_region",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": [],
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "23",
+            "include_formatted_params": "0",
+            "title": "Type of events?",
+            "name": "survey_international_trade_fairs_type_of_events",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": [],
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "24",
+            "include_formatted_params": "0",
+            "title": "Does your company have a woman founder or executive who would benefit from a dedicated leadership programme?",
+            "name": "survey_woman_founder_or_executive_benefit_from_a_dedicated_leadership_programme",
+            "type": "Boolean",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "return_as": "boolean"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "25",
+            "include_formatted_params": "0",
+            "title": "Does your organisation have postdoctoral researchers interested in developing entrepreneurial and innovation skills through an internship at an EIC-funded organisation?",
+            "name": "survey_postdoctoral_researchers_interested_in_internship",
+            "type": "Boolean",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "return_as": "boolean"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "26",
+            "include_formatted_params": "0",
+            "title": "What kind of expertise would benefit your team most?",
+            "name": "survey_kind_of_expertise_to_benefit",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "27",
+            "include_formatted_params": "0",
+            "title": "What type of other support are you interested in?",
+            "name": "survey_support_other_types",
+            "type": "Text",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": [],
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "28",
+            "include_formatted_params": "0",
+            "title": "Are there any other support items you would like to benefit from or specific corporates, accelerators, early stage investors or alternative funding entities you are interested in being introduced to?",
+            "name": "survey_support_other_items",
+            "type": "Text",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": [],
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "29",
+            "include_formatted_params": "0",
+            "title": "Would you be interested in offering your researchers an experience in an innovative European company to better understand market needs and strengthen the commercial potential of your technology?",
+            "name": "survey_offering_experience",
+            "type": "Boolean",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "return_as": "boolean"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "30",
+            "include_formatted_params": "0",
+            "title": "Do you have any comment or general feedback you would like to share?",
+            "name": "survey_general_feedback",
+            "type": "Text",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": [],
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "31",
+            "include_formatted_params": "0",
+            "title": "Is your organisation planning to create, or has it already created, a spin-off based on this project?",
+            "name": "survey_create_or_created_spinoff",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "32",
+            "include_formatted_params": "0",
+            "title": "What is the name of the spin-off?",
+            "name": "org_spinoff_name",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "33",
+            "include_formatted_params": "0",
+            "title": "Organisation name",
+            "name": "org_spinoff_parent_name",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "34",
+            "include_formatted_params": "0",
+            "title": "Organisation PIC number",
+            "name": "org_spinoff_parent_pic_number",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "35",
+            "include_formatted_params": "0",
+            "title": "Organisation Website",
+            "name": "org_spinoff_parent_website",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "36",
+            "include_formatted_params": "0",
+            "title": "Type of Organisation",
+            "name": "org_spinoff_parent_type",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "37",
+            "include_formatted_params": "0",
+            "title": "Please indicate the CEO \/ project leader gender",
+            "name": "org_spinoff_parent_ceo_project_leader_gender",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "38",
+            "include_formatted_params": "0",
+            "title": "Please indicate the Founder Gender",
+            "name": "org_spinoff_parent_founder_gender",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "60",
+            "include_formatted_params": "0",
+            "title": "Your role in the project",
+            "name": "ind_role_in_project",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "61",
+            "include_formatted_params": "0",
+            "title": "First name",
+            "name": "ind_first_name",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "62",
+            "include_formatted_params": "0",
+            "title": "Last name",
+            "name": "ind_last_name",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "63",
+            "include_formatted_params": "0",
+            "title": "Professional email",
+            "name": "ind_professional_email",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "64",
+            "include_formatted_params": "0",
+            "title": "Phone number",
+            "name": "ind_phone_number",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "65",
+            "include_formatted_params": "0",
+            "title": "Role in organization",
+            "name": "ind_role_in_organisation",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "66",
+            "include_formatted_params": "0",
+            "title": "First Name contact 2",
+            "name": "ind_2_first_name",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "67",
+            "include_formatted_params": "0",
+            "title": "Last Name contact 2",
+            "name": "ind_2_last_name",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "68",
+            "include_formatted_params": "0",
+            "title": "E-mail contact 2",
+            "name": "ind_2_professional_email",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "69",
+            "include_formatted_params": "0",
+            "title": "Phone number contact 2",
+            "name": "ind_2_phone_number",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "70",
+            "include_formatted_params": "0",
+            "title": "Role in organization contact 2",
+            "name": "ind_2_role_in_organisation",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "71",
+            "include_formatted_params": "0",
+            "title": "First Name contact 3",
+            "name": "ind_3_first_name",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "72",
+            "include_formatted_params": "0",
+            "title": "Last Name contact 3",
+            "name": "ind_3_last_name",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "73",
+            "include_formatted_params": "0",
+            "title": "E-mail contact 3",
+            "name": "ind_3_professional_email",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "74",
+            "include_formatted_params": "0",
+            "title": "Phone number contact 3",
+            "name": "ind_3_phone_number",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "75",
+            "include_formatted_params": "0",
+            "title": "Role in organization contact 3",
+            "name": "ind_3_role_in_organisation",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "76",
+            "include_formatted_params": "0",
+            "title": "First Name contact 4",
+            "name": "ind_4_first_name",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "77",
+            "include_formatted_params": "0",
+            "title": "Last Name contact 4",
+            "name": "ind_4_last_name",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "78",
+            "include_formatted_params": "0",
+            "title": "E-mail contact 4",
+            "name": "ind_4_professional_email",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "79",
+            "include_formatted_params": "0",
+            "title": "Phone number contact 4",
+            "name": "ind_4_phone_number",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "80",
+            "include_formatted_params": "0",
+            "title": "Role in organization contact 4",
+            "name": "ind_4_role_in_organisation",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "90",
+            "include_formatted_params": "0",
+            "title": "Business Readiness Level (BRL)",
+            "name": "org_brl",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "91",
+            "include_formatted_params": "0",
+            "title": "Commercial Readiness Level (CRL)",
+            "name": "org_crl",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "92",
+            "include_formatted_params": "0",
+            "title": "Technology Readiness Level (TRL)",
+            "name": "org_trl",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        },
+        {
+            "weight": "93",
+            "include_formatted_params": "0",
+            "title": "Funding Readiness Level (FRL)",
+            "name": "org_frl",
+            "type": "String",
+            "is_required": "0",
+            "default_value": "",
+            "configuration": {
+                "trim": "1"
+            },
+            "parameter_mapping": [],
+            "default_data_parameter_mapping": [],
+            "validators": []
+        }
+    ],
+    "actions": {
+        "0": {
+            "pid": "0",
+            "conditional_processing_group": "0",
+            "title": "Find EIC Awardee Project Activity by Project Title and Subject",
+            "name": "find_eic_awardee_project_activity_by_project_title_and_subject",
+            "type": "FindSimilarActivities",
+            "configuration": {
+                "activity_type_id": "EIC_Awardee_Project",
+                "status_id": ""
+            },
+            "mapping": {
+                "activity_type_id": "",
+                "status_id": "",
+                "subject": "input.project_acronym",
+                "target_contact_id": "",
+                "custom_EIC_Horizon_Europe_Project_information_Project_Title": "input.project_name",
+                "custom_EIC_Horizon_Europe_Project_information_Project_Number": "",
+                "custom_EIC_Horizon_Europe_Project_information_EC_tool_status": "",
+                "custom_EIC_Horizon_Europe_Project_information_Coordinator": "",
+                "custom_EIC_Horizon_Europe_Project_information_Partners": [],
+                "custom_EIC_Horizon_Europe_Project_information_Cut_Off_Date": "",
+                "custom_EIC_Horizon_Europe_Project_information_Category": "",
+                "custom_EIC_Horizon_Europe_Project_information_Funding": "",
+                "custom_EIC_Horizon_Europe_Project_information_Funding_Type": "",
+                "custom_EIC_Horizon_Europe_Project_information_Grant_Proposed": "",
+                "custom_EIC_Horizon_Europe_Project_information_Equity_Proposed": "",
+                "custom_EIC_Horizon_Europe_Project_information_Start_Date": "",
+                "custom_EIC_Horizon_Europe_Project_information_End_Date": "",
+                "custom_EIC_Horizon_Europe_Project_information_Duration": "",
+                "custom_EIC_Horizon_Europe_Project_information_Master": "",
+                "custom_EIC_Horizon_Europe_Project_information_Primary": "",
+                "custom_EIC_Horizon_Europe_Project_information_Subsector_1": "",
+                "custom_EIC_Horizon_Europe_Project_information_Subsector_2": "",
+                "custom_EIC_Horizon_Europe_Project_information_Tech_cluster_1": "",
+                "custom_EIC_Horizon_Europe_Project_information_Tech_cluster_2": "",
+                "custom_EIC_Horizon_Europe_Project_information_Tech_cluster_3": "",
+                "custom_EIC_Horizon_Europe_Project_information_Tech_cluster_4": "",
+                "custom_EIC_Horizon_Europe_Project_information_Tech_cluster_5": "",
+                "custom_EIC_Horizon_Europe_Project_information_Tech_cluster_6": "",
+                "custom_EIC_Horizon_Europe_Project_information_Field_Of_Science": "",
+                "custom_EIC_Horizon_Europe_Project_information_Free_Keywords": "",
+                "custom_EIC_Horizon_Europe_Project_information_Termination": "",
+                "custom_EIC_Horizon_Europe_Project_information_Associated_Partners": [],
+                "custom_EIC_Horizon_Europe_Project_information_Terminated_Partners": [],
+                "custom_EIC_Horizon_Europe_Project_information_Phase": "",
+                "custom_EIC_Horizon_Europe_Project_information_Company_Project_Website": "",
+                "custom_eic_project_self_assessed_CEO_or_project_leader_gender": "",
+                "custom_eic_project_self_assessed_Founder_Gender": "",
+                "custom_eic_project_self_assessed_Sector": "",
+                "custom_eic_project_self_assessed_TRL": "",
+                "custom_eic_project_self_assessed_CRL": "",
+                "custom_eic_project_self_assessed_BRL": "",
+                "custom_eic_project_self_assessed_FRL": "",
+                "custom_eic_project_self_assessed_Spin_off": "",
+                "custom_Spin_off_Plan_Plan": "",
+                "custom_Spin_off_Plan_Project_Type": ""
+            },
+            "condition_configuration": "",
+            "delay_configuration": ""
+        },
+        "3": {
+            "pid": "0",
+            "conditional_processing_group": "0",
+            "title": "Update EIC Awardee Project activity with self-assessed data and website ",
+            "name": "update_eic_awardee_project_activity_with_self_assessed_data_and_website",
+            "type": "ActivityUpdateCustomData",
+            "configuration": [],
+            "mapping": {
+                "activity_id": "action.find_eic_awardee_project_activity_by_project_title_and_subject.apiCall",
+                "custom_EIC_Horizon_Europe_Project_information_Project_Title": "",
+                "custom_EIC_Horizon_Europe_Project_information_Project_Number": "",
+                "custom_EIC_Horizon_Europe_Project_information_EC_tool_status": "",
+                "custom_EIC_Horizon_Europe_Project_information_Coordinator": "",
+                "custom_EIC_Horizon_Europe_Project_information_Partners": [],
+                "custom_EIC_Horizon_Europe_Project_information_Cut_Off_Date": "",
+                "custom_EIC_Horizon_Europe_Project_information_Category": "",
+                "custom_EIC_Horizon_Europe_Project_information_Funding": "",
+                "custom_EIC_Horizon_Europe_Project_information_Funding_Type": "",
+                "custom_EIC_Horizon_Europe_Project_information_Grant_Proposed": "",
+                "custom_EIC_Horizon_Europe_Project_information_Equity_Proposed": "",
+                "custom_EIC_Horizon_Europe_Project_information_Start_Date": "",
+                "custom_EIC_Horizon_Europe_Project_information_End_Date": "",
+                "custom_EIC_Horizon_Europe_Project_information_Duration": "",
+                "custom_EIC_Horizon_Europe_Project_information_Master": "",
+                "custom_EIC_Horizon_Europe_Project_information_Primary": "",
+                "custom_EIC_Horizon_Europe_Project_information_Subsector_1": "",
+                "custom_EIC_Horizon_Europe_Project_information_Subsector_2": "",
+                "custom_EIC_Horizon_Europe_Project_information_Tech_cluster_1": "",
+                "custom_EIC_Horizon_Europe_Project_information_Tech_cluster_2": "",
+                "custom_EIC_Horizon_Europe_Project_information_Tech_cluster_3": "",
+                "custom_EIC_Horizon_Europe_Project_information_Tech_cluster_4": "",
+                "custom_EIC_Horizon_Europe_Project_information_Tech_cluster_5": "",
+                "custom_EIC_Horizon_Europe_Project_information_Tech_cluster_6": "",
+                "custom_EIC_Horizon_Europe_Project_information_Field_Of_Science": "",
+                "custom_EIC_Horizon_Europe_Project_information_Free_Keywords": "",
+                "custom_EIC_Horizon_Europe_Project_information_Termination": "",
+                "custom_EIC_Horizon_Europe_Project_information_Associated_Partners": [],
+                "custom_EIC_Horizon_Europe_Project_information_Terminated_Partners": [],
+                "custom_EIC_Horizon_Europe_Project_information_Phase": "",
+                "custom_EIC_Horizon_Europe_Project_information_Company_Project_Website": "input.project_website",
+                "custom_eic_project_self_assessed_CEO_or_project_leader_gender": "",
+                "custom_eic_project_self_assessed_Founder_Gender": "",
+                "custom_eic_project_self_assessed_Sector": "input.project_sector",
+                "custom_eic_project_self_assessed_TRL": "",
+                "custom_eic_project_self_assessed_CRL": "",
+                "custom_eic_project_self_assessed_BRL": "",
+                "custom_eic_project_self_assessed_FRL": "",
+                "custom_eic_project_self_assessed_Spin_off": "",
+                "custom_Spin_off_Plan_Plan": "",
+                "custom_Spin_off_Plan_Project_Type": ""
+            },
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.find_eic_awardee_project_activity_by_project_title_and_subject.activity_Ids"
+                },
+                "output_mapping": []
+            },
+            "delay_configuration": ""
+        },
+        "5": {
+            "pid": "0",
+            "conditional_processing_group": "0",
+            "title": "Find and Update KAM Transition Onboarding Company",
+            "name": "find_kam_transition_onboarding_company",
+            "type": "XcmGetOrCreate",
+            "configuration": {
+                "xcm_profile": "eu_survey_kam_transition_onboardin_company",
+                "contact_type": "EIC_Organisation",
+                "variable_target_1": "",
+                "variable_target_2": ""
+            },
+            "mapping": {
+                "display_name": "",
+                "household_name": "",
+                "organization_name": "input.org_spinoff_parent_name",
+                "first_name": "",
+                "last_name": "",
+                "middle_name": "",
+                "nick_name": "",
+                "legal_name": "",
+                "prefix_id": "",
+                "suffix_id": "",
+                "birth_date": "",
+                "gender_id": "",
+                "formal_title": "",
+                "job_title": "",
+                "do_not_email": "",
+                "do_not_mail": "",
+                "do_not_phone": "",
+                "do_not_sms": "",
+                "do_not_trade": "",
+                "is_opt_out": "",
+                "preferred_language": "",
+                "preferred_communication_method": "",
+                "legal_identifier": "",
+                "external_identifier": "",
+                "custom_EIC_Awardee_representative_eulogin": "",
+                "custom_EIC_Organisation_identifiers_SMEDId": "",
+                "custom_EIC_Organisation_identifiers_PIC": "input.org_spinoff_parent_pic_number",
+                "custom_EIC_Organisation_identifiers_Company_Domain_Name": "",
+                "custom_EIC_Organisation_identifiers_LinkedIn_URL": "",
+                "custom_EIC_Awardee_Additionnal_Information_Program": "",
+                "custom_EIC_Awardee_Additionnal_Information_Research_organisation": "",
+                "custom_EIC_Awardee_Additionnal_Information_Large_research_infrastructure": "",
+                "custom_EIC_Awardee_Additionnal_Information_Non_profit_organisation": "",
+                "custom_EIC_Awardee_Additionnal_Information_Public_body": "",
+                "custom_EIC_Awardee_Additionnal_Information_International_organisation": "",
+                "custom_EIC_Awardee_Additionnal_Information_European_interest": "",
+                "custom_EIC_Awardee_Additionnal_Information_Legal_status": "",
+                "custom_EIC_Awardee_Additionnal_Information_SME_vs_mid_cap_status": "",
+                "custom_EIC_Awardee_Additionnal_Information_SME_status_type": "",
+                "custom_EIC_Awardee_Additionnal_Information_higher_or_secondary_education_establishment": "",
+                "custom_EIC_Awardee_Additionnal_Information_Legal_personality": "",
+                "custom_VentureMatch_Fields_Capacity": "",
+                "custom_VentureMatch_Fields_Pitch_Deck2": "",
+                "custom_VentureMatch_Fields_C_Level_Team2": "",
+                "custom_VentureMatch_Fields_Data_Room2": "",
+                "custom_VentureMatch_Fields_Financial_Model2": "",
+                "custom_VentureMatch_Fields_Readiness_Score": "",
+                "custom_Financial_information_Funds_Vintage_Year": "",
+                "custom_Financial_information_Ticket_Size_Range_": [],
+                "custom_Financial_information_Estimated_Dry_Powder_": "",
+                "custom_Financial_information_Current_Fund_Size_": "",
+                "custom_Investment_Focus_Preferred_Stages": [],
+                "custom_Investment_Focus_Relevant_Verticals": [],
+                "custom_Investment_Focus_Role": [],
+                "custom_Investment_Focus_Geographical_Focus": [],
+                "custom_Activity_related_Onboarded": "",
+                "custom_Activity_related_Origin": "",
+                "custom_Activity_related_Trusted_Investor_Network_TIN_": "",
+                "custom_General_Company_Info_Investor_Type": [],
+                "custom_General_Company_Info_Preferred_Stages": [],
+                "custom_General_Company_Info_Relevant_Verticals": [],
+                "custom_General_Company_Info_Geographical_Focus": [],
+                "custom_General_Company_Info_Software_Focus": [],
+                "custom_General_Company_Info_Investment_Lead_Role": "",
+                "custom_General_Company_Info_Co_investments_with_public_sector": "",
+                "custom_General_Company_Info__of_investments_made_in_vertical_in_the_last_2_years": "",
+                "custom_General_Company_Info_Financial_Partner": "",
+                "custom_EIC_Fundraising_Assessment_Primary_Sector_Cluster": "",
+                "custom_EIC_Fundraising_Assessment_Current_Fundraising_Round": "",
+                "custom_EIC_Fundraising_Assessment_Amount_Currently_Raising": "",
+                "custom_EIC_Fundraising_Assessment_Current_Runway_Months": "",
+                "custom_EIC_Fundraising_Assessment_Raised_Capital_Before": "",
+                "custom_EIC_Fundraising_Assessment_Current_Key_Investors": "",
+                "custom_EIC_Fundraising_Assessment_Total_Amount_Raised": "",
+                "custom_EIC_Fundraising_Assessment_Target_Close_Date": "",
+                "custom_EIC_Fundraising_Assessment_Intended_Use_Of_Funds": "",
+                "custom_EIC_Fundraising_Assessment_Priorities": [],
+                "custom_EIC_Fundraising_Assessment_Link_Pitchdeck": "",
+                "custom_EIC_Fundraising_Assessment_Link_Financial_Model": "",
+                "custom_EIC_Fundraising_Assessment_Link_Data_Room": "",
+                "custom_EIC_Fundraising_Assessment_Dealroom_Profile": "",
+                "custom_EIC_Fundraising_Assessment_Country_Of_Incorporation": "",
+                "custom_EU_Survey_Company_Data_Sector": [],
+                "custom_EU_Survey_Company_Data_Founder_Gender": "",
+                "custom_EU_Survey_Company_Data_CEO_or_project_leader_gender": "",
+                "custom_EU_Survey_Company_Data_TRL": [],
+                "custom_EU_Survey_Company_Data_CRL": [],
+                "custom_EU_Survey_Company_Data_BRL": [],
+                "custom_EU_Survey_Company_Data_FRL": [],
+                "custom_EU_Survey_Company_Data_Spin_off_Plan": [],
+                "custom_KAM_Onboarding_Assessement_Type_of_Organisation": "input.org_spinoff_parent_type",
+                "custom_KAM_Onboarding_Assessement_Does_your_organisation_plan_to_apply_for_EIC_Accelerator_based_o": "input.survey_plan_to_apply_for_eic_accelerator",
+                "custom_KAM_Onboarding_Assessement_Please_indicate_the_CEO_project_leader_gender": "input.org_spinoff_parent_ceo_project_leader_gender",
+                "custom_KAM_Onboarding_Assessement_Please_indicate_the_Founder_Gender": "input.org_spinoff_parent_founder_gender",
+                "custom_KAM_Onboarding_Assessement_TRL_Technology_Readiness_Level_Whireadinessch_statement_best_des": "input.org_trl",
+                "custom_KAM_Onboarding_Assessement_CRL_Commercial_Readiness_Level_Which_statement_best_describes_yo": "input.org_crl",
+                "custom_KAM_Onboarding_Assessement_BRL_Business_Readiness_Level_Which_statement_best_describes_your": "input.org_brl",
+                "custom_KAM_Onboarding_Assessement_FRL_Funding_Readiness_Level_Which_statement_best_describes_your_": "input.org_frl",
+                "contact_type": "",
+                "id": "",
+                "source": "",
+                "email": "",
+                "phone": "",
+                "phone2": "",
+                "phone3": "",
+                "website": "input.org_spinoff_parent_website",
+                "name": "",
+                "location_type_id": "",
+                "phone_type_id": "",
+                "provider_id": "",
+                "website_type_id": "",
+                "supplemental_address_1": "",
+                "supplemental_address_2": "",
+                "supplemental_address_3": "",
+                "street_address": "",
+                "city": "",
+                "postal_code": "",
+                "state_province_id": "",
+                "county_id": "",
+                "country_id": "",
+                "is_billing": "",
+                "variable_value_1": "",
+                "variable_value_2": ""
+            },
+            "condition_configuration": "",
+            "delay_configuration": ""
+        },
+        "6": {
+            "pid": "0",
+            "conditional_processing_group": "1",
+            "title": "Create Service Request Coaching if your organisation needs strategic guidance",
+            "name": "does_your_organisation_need_strategic_guidance",
+            "type": "__conditional_processing_group__",
+            "configuration": [],
+            "mapping": [],
+            "condition_configuration": [
+                {
+                    "name": "ParameterHasValue",
+                    "configuration": {
+                        "value": "Yes"
+                    },
+                    "parameter_mapping": {
+                        "parameter": "input.survey_need_strategic_guidance"
+                    },
+                    "description": "organsiation needs strategic guidance",
+                    "link": "and"
+                }
+            ],
+            "delay_configuration": "",
+            "actions": [
+                {
+                    "conditional_processing_group": "0",
+                    "title": "Create Case Serice Request EIC Coaching ",
+                    "name": "create_case_serice_request_eic_coaching_",
+                    "type": "CreateCase",
+                    "configuration": {
+                        "case_type_id": "8",
+                        "subject": "Service Request - EIC Coaching",
+                        "creator_id": "",
+                        "case_status": ""
+                    },
+                    "mapping": {
+                        "contact_id": "action.find_kam_transition_onboarding_company.contact_id",
+                        "creator_id": "",
+                        "case_status": "",
+                        "subject": "",
+                        "created_date": "",
+                        "start_date": "",
+                        "end_date": "",
+                        "case_type_id": ""
+                    },
+                    "condition_configuration": "",
+                    "delay_configuration": ""
+                },
+                {
+                    "conditional_processing_group": "0",
+                    "title": "Set Service Request Custom Fields Fie",
+                    "name": "set_service_request_custom_fields_fie",
+                    "type": "CaseUpdateCustomData",
+                    "configuration": [],
+                    "mapping": {
+                        "case_id": "action.does_your_organisation_need_strategic_guidance.create_case_serice_request_eic_coaching_.case_id",
+                        "custom_EIC_Awardee_information_EIC_Title": "",
+                        "custom_EIC_Awardee_information_Organisation_PIC_number": "",
+                        "custom_EIC_Awardee_information_EIC_Project_ID": "",
+                        "custom_EIC_Awardee_information_EIC_Project_Acronym": "",
+                        "custom_EIC_Awardee_information_EIC_Project_Activity": "",
+                        "custom_EIC_Awardee_information_Project_Funding": "",
+                        "custom_EIC_Awardee_information_Project_Category": "",
+                        "custom_EIC_Awardee_information_Project_Funding_Type": "",
+                        "custom_EIC_Awardee_information_Project_Cut_Off_Date": "",
+                        "custom_Client_Roles_Investor": "",
+                        "custom_Client_Roles_EIC_Awardee": "",
+                        "custom_EU_Survey_Investor_Onboarding_Organisation_name": "",
+                        "custom_EU_Survey_Investor_Onboarding_Organisation_domain": "",
+                        "custom_Case_Note_Note": "",
+                        "custom_eic_sr_coaching_data_EU_Survey_Activity": "",
+                        "custom_eic_sr_coaching_data_support_required": "input.survey_main_challenge",
+                        "custom_eic_sr_coaching_data_main_challenge": "input.survey_main_challenge_description",
+                        "custom_eic_sr_community_data_EU_Survey_Activity": "",
+                        "custom_eic_sr_corporate_partnership_data_EU_Survey_Activity": "",
+                        "custom_eic_sr_corporate_partnership_data_partner_type": "",
+                        "custom_eic_sr_ecosystem_partnership_data_EU_Survey_Activity": "",
+                        "custom_eic_sr_ecosystem_partnership_data_support_interested_in": "",
+                        "custom_eic_sr_global_business_expansion_data_EU_Survey_Activity": "",
+                        "custom_eic_sr_global_business_expansion_data_markets": "",
+                        "custom_eic_sr_global_business_expansion_data_main_barrier": "",
+                        "custom_eic_sr_innonext_data_EU_Survey_Activity": "",
+                        "custom_eic_sr_innovation_procurement_data_EU_Survey_Activity": "",
+                        "custom_eic_sr_innovation_procurement_data_selling_to_public_private_buyers": "",
+                        "custom_eic_sr_innovation_procurement_data_where_are_you_in_the_process": "",
+                        "custom_eic_sr_international_trade_fairs_data_EU_Survey_Activity": "",
+                        "custom_eic_sr_international_trade_fairs_data_region": "",
+                        "custom_eic_sr_international_trade_fairs_data_type_of_events": "",
+                        "custom_eic_sr_venturematch_data_EU_Survey_Activity": "",
+                        "custom_eic_sr_venturematch_data_fundraising_support_needed": "",
+                        "custom_eic_sr_venturematch_data_fundraising_within": "",
+                        "custom_eic_sr_venturematch_data_How_did_you_learn_about_Venture_Match_": "",
+                        "custom_eic_sr_women_leadership_data_EU_Survey_Activity": ""
+                    },
+                    "condition_configuration": "",
+                    "delay_configuration": ""
+                }
+            ]
+        },
+        "7": {
+            "pid": "0",
+            "conditional_processing_group": "1",
+            "title": "Create Service Request EIC Tech To Market if your organisation needs support",
+            "name": "create_service_request_eic_tech_to_market_if_your_organisation_needs_support",
+            "type": "__conditional_processing_group__",
+            "configuration": [],
+            "mapping": [],
+            "condition_configuration": [
+                {
+                    "name": "ParameterHasValue",
+                    "configuration": {
+                        "value": "Yes"
+                    },
+                    "parameter_mapping": {
+                        "parameter": "input.survey_need_advice_on_patents"
+                    },
+                    "description": "Need advice on patents",
+                    "link": "and"
+                }
+            ],
+            "delay_configuration": "",
+            "actions": [
+                {
+                    "conditional_processing_group": "0",
+                    "title": "Create Service Request EIC Tec to Market",
+                    "name": "create_service_request_eic_tec_to_market",
+                    "type": "CreateCase",
+                    "configuration": {
+                        "case_type_id": "18",
+                        "subject": "Service Request - EIC Tech To Market",
+                        "creator_id": "",
+                        "case_status": "1"
+                    },
+                    "mapping": {
+                        "contact_id": "action.find_kam_transition_onboarding_company.contact_id",
+                        "creator_id": "",
+                        "case_status": "",
+                        "subject": "",
+                        "created_date": "",
+                        "start_date": "",
+                        "end_date": "",
+                        "case_type_id": ""
+                    },
+                    "condition_configuration": "",
+                    "delay_configuration": ""
+                }
+            ]
+        }
+    },
+    "default_data_inputs": [],
+    "default_data_actions": [],
+    "validate_actions": [],
+    "validate_validators": [],
+    "calculate_actions": [],
+    "calculations_configuration_url": "http:\/\/localhost:8080\/civicrm\/admin\/automation\/formprocessor\/calculationconfiguration?action=update&reset=1&id=16"
+}
