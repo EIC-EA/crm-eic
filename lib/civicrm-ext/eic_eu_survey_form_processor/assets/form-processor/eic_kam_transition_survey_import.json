@@ -153,7 +153,7 @@
             "validators": []
         },
         {
-            "weight": "10",
+            "weight": "11",
             "include_formatted_params": "0",
             "title": "Is there a need within the consortium to build the knowledge and commercial understanding needed to bring deep-tech innovations to the market?",
             "name": "survey_need_to_build_knowledgde",
@@ -168,7 +168,7 @@
             "validators": []
         },
         {
-            "weight": "10",
+            "weight": "12",
             "include_formatted_params": "0",
             "title": "Does your team need advice on patents, IP strategy, or protecting the technology?",
             "name": "survey_need_advice_on_patents",
@@ -183,7 +183,7 @@
             "validators": []
         },
         {
-            "weight": "11",
+            "weight": "13",
             "include_formatted_params": "0",
             "title": "Are you fundraising within the next 18 months?",
             "name": "survey_fundraising_within_next_18_months",
@@ -198,7 +198,7 @@
             "validators": []
         },
         {
-            "weight": "12",
+            "weight": "14",
             "include_formatted_params": "0",
             "title": "Are you fundraising within:",
             "name": "survey_fundraising_within",
@@ -213,7 +213,7 @@
             "validators": []
         },
         {
-            "weight": "13",
+            "weight": "15,
             "include_formatted_params": "0",
             "title": "What fundraising support do you need most?",
             "name": "survey_support_fundraising",
@@ -226,7 +226,7 @@
             "validators": []
         },
         {
-            "weight": "14",
+            "weight": "16,
             "include_formatted_params": "0",
             "title": "Is your organisation actively seeking corporate or industrial partners?",
             "name": "survey_actively_seeking_corporate_industrial_partners",
@@ -241,7 +241,7 @@
             "validators": []
         },
         {
-            "weight": "15",
+            "weight": "17,
             "include_formatted_params": "0",
             "title": "What type of partner are you targeting?",
             "name": "survey_what_type_of_partner_are_you_targeting",
@@ -254,7 +254,7 @@
             "validators": []
         },
         {
-            "weight": "16",
+            "weight": "18,
             "include_formatted_params": "0",
             "title": "Is your organisation exploring public procurement opportunities or looking to sell innovative solutions to public buyers?",
             "name": "survey_exploring_public_procurement_opportunities",
@@ -269,7 +269,7 @@
             "validators": []
         },
         {
-            "weight": "17",
+            "weight": "19,
             "include_formatted_params": "0",
             "title": "Where are you in the process?",
             "name": "survey_where_are_you_in_the_process",
@@ -284,7 +284,7 @@
             "validators": []
         },
         {
-            "weight": "18",
+            "weight": "20
             "include_formatted_params": "0",
             "title": "Are you planning to expand internationally in the next 18 months?",
             "name": "survey_plan_to_expand_internationally_within_next_18_months",
@@ -299,7 +299,7 @@
             "validators": []
         },
         {
-            "weight": "19",
+            "weight": "21
             "include_formatted_params": "0",
             "title": "Which markets?",
             "name": "survey_expansion_markets",
@@ -312,7 +312,7 @@
             "validators": []
         },
         {
-            "weight": "20",
+            "weight": "22,
             "include_formatted_params": "0",
             "title": "What is your main barrier?",
             "name": "survey_expansion_main_barrier",
@@ -325,7 +325,7 @@
             "validators": []
         },
         {
-            "weight": "21",
+            "weight": "23,
             "include_formatted_params": "0",
             "title": "Are you planning to participate in International trade fairs in the next 12 months?",
             "name": "survey_plan_to_participate_in_international_trade_fairs_within_next_12_months",
@@ -340,7 +340,7 @@
             "validators": []
         },
         {
-            "weight": "22",
+            "weight": "24,
             "include_formatted_params": "0",
             "title": "Which region?",
             "name": "survey_international_trade_fairs_region",
@@ -353,7 +353,7 @@
             "validators": []
         },
         {
-            "weight": "23",
+            "weight": "25,
             "include_formatted_params": "0",
             "title": "Type of events?",
             "name": "survey_international_trade_fairs_type_of_events",
@@ -366,7 +366,7 @@
             "validators": []
         },
         {
-            "weight": "24",
+            "weight": "26
             "include_formatted_params": "0",
             "title": "Does your company have a woman founder or executive who would benefit from a dedicated leadership programme?",
             "name": "survey_woman_founder_or_executive_benefit_from_a_dedicated_leadership_programme",
@@ -381,7 +381,7 @@
             "validators": []
         },
         {
-            "weight": "25",
+            "weight": "27,
             "include_formatted_params": "0",
             "title": "Does your organisation have postdoctoral researchers interested in developing entrepreneurial and innovation skills through an internship at an EIC-funded organisation?",
             "name": "survey_postdoctoral_researchers_interested_in_internship",
@@ -396,7 +396,7 @@
             "validators": []
         },
         {
-            "weight": "26",
+            "weight": "28
             "include_formatted_params": "0",
             "title": "What kind of expertise would benefit your team most?",
             "name": "survey_kind_of_expertise_to_benefit",
@@ -411,7 +411,7 @@
             "validators": []
         },
         {
-            "weight": "27",
+            "weight": "29
             "include_formatted_params": "0",
             "title": "What type of other support are you interested in?",
             "name": "survey_support_other_types",
@@ -424,7 +424,7 @@
             "validators": []
         },
         {
-            "weight": "28",
+            "weight": "30
             "include_formatted_params": "0",
             "title": "Are there any other support items you would like to benefit from or specific corporates, accelerators, early stage investors or alternative funding entities you are interested in being introduced to?",
             "name": "survey_support_other_items",
@@ -437,7 +437,7 @@
             "validators": []
         },
         {
-            "weight": "29",
+            "weight": "31
             "include_formatted_params": "0",
             "title": "Would you be interested in offering your researchers an experience in an innovative European company to better understand market needs and strengthen the commercial potential of your technology?",
             "name": "survey_offering_experience",
@@ -452,7 +452,7 @@
             "validators": []
         },
         {
-            "weight": "30",
+            "weight": "32,
             "include_formatted_params": "0",
             "title": "Do you have any comment or general feedback you would like to share?",
             "name": "survey_general_feedback",
@@ -465,7 +465,7 @@
             "validators": []
         },
         {
-            "weight": "31",
+            "weight": "40
             "include_formatted_params": "0",
             "title": "Is your organisation planning to create, or has it already created, a spin-off based on this project?",
             "name": "survey_create_or_created_spinoff",
@@ -480,7 +480,7 @@
             "validators": []
         },
         {
-            "weight": "32",
+            "weight": "41
             "include_formatted_params": "0",
             "title": "What is the name of the spin-off?",
             "name": "org_spinoff_name",
@@ -495,7 +495,7 @@
             "validators": []
         },
         {
-            "weight": "33",
+            "weight": "42
             "include_formatted_params": "0",
             "title": "Organisation name",
             "name": "org_spinoff_parent_name",
@@ -510,7 +510,7 @@
             "validators": []
         },
         {
-            "weight": "34",
+            "weight": "43
             "include_formatted_params": "0",
             "title": "Organisation PIC number",
             "name": "org_spinoff_parent_pic_number",
@@ -525,7 +525,7 @@
             "validators": []
         },
         {
-            "weight": "35",
+            "weight": "44
             "include_formatted_params": "0",
             "title": "Organisation Website",
             "name": "org_spinoff_parent_website",
@@ -540,7 +540,7 @@
             "validators": []
         },
         {
-            "weight": "36",
+            "weight": "45
             "include_formatted_params": "0",
             "title": "Type of Organisation",
             "name": "org_spinoff_parent_type",
@@ -555,7 +555,7 @@
             "validators": []
         },
         {
-            "weight": "37",
+            "weight": "46
             "include_formatted_params": "0",
             "title": "Please indicate the CEO \/ project leader gender",
             "name": "org_spinoff_parent_ceo_project_leader_gender",
@@ -570,7 +570,7 @@
             "validators": []
         },
         {
-            "weight": "38",
+            "weight": "47
             "include_formatted_params": "0",
             "title": "Please indicate the Founder Gender",
             "name": "org_spinoff_parent_founder_gender",
