@@ -37,7 +37,7 @@ return [
         'note_columns' => 60,
         'note_rows' => 4,
         'option_group_id.name' => 'spin_off_plan',
-        "column_name": "plan",
+        "column_name" => "plan",
       ],
       'match' => [
         'name',
@@ -61,7 +61,7 @@ return [
         'text_length' => 2047,
         'note_columns' => 60,
         'note_rows' => 4,
-        "column_name": "projecttype",
+        "column_name" => "projecttype",
       ],
       'match' => [
         'name',
