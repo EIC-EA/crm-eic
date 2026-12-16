@@ -31,4 +31,5 @@ hidden:
   civicrm_dashboard: true
   civicrm_profiles: true
   civicrm_record: true
+  created: true
   member_for: true
