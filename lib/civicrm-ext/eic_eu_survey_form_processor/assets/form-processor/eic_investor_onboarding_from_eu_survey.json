@@ -16,7 +16,7 @@
             "title": "First name",
             "name": "eic_fp_inv_first_name",
             "type": "String",
-            "is_required": "1",
+            "is_required": "0",
             "default_value": "",
             "configuration": {
                 "trim": "1"
@@ -31,7 +31,7 @@
             "title": "Last name",
             "name": "eic_fp_inv_last_name",
             "type": "String",
-            "is_required": "1",
+            "is_required": "0",
             "default_value": "",
             "configuration": {
                 "trim": "1"
@@ -76,7 +76,7 @@
             "title": "Organisation name",
             "name": "eic_fp_inv_org_name",
             "type": "String",
-            "is_required": "1",
+            "is_required": "0",
             "default_value": "",
             "configuration": {
                 "trim": "1"
@@ -342,10 +342,19 @@
                     "input.eic_fp_inv_software_products"
                 ]
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "input.eic_fp_inv_software_products"
+                },
+                "output_mapping": {
+                    "value": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "6": {
+        "8": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Get Software Focus List",
@@ -357,10 +366,19 @@
             "mapping": {
                 "value": "action.get_software_focus.value"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.get_software_focus.value"
+                },
+                "output_mapping": {
+                    "value": []
+                }
+            },
             "delay_configuration": ""
         },
-        "9": {
+        "11": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Get Regional Focus",
@@ -382,7 +400,7 @@
             },
             "delay_configuration": ""
         },
-        "11": {
+        "13": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Regional Focus Normalizer Step 1",
@@ -396,10 +414,19 @@
             "mapping": {
                 "input_value": "action.get_regional_focus.value"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.get_regional_focus.value"
+                },
+                "output_mapping": {
+                    "value": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "13": {
+        "15": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Regional Focus Normalizer Step 2",
@@ -413,10 +440,19 @@
             "mapping": {
                 "input_value": "action.regional_focus_normalizer_step_1.value"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.regional_focus_normalizer_step_1.value"
+                },
+                "output_mapping": {
+                    "value": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "15": {
+        "17": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Regional Focus Normalizer Step 3",
@@ -430,10 +466,19 @@
             "mapping": {
                 "input_value": "action.regional_focus_normalizer_step_2.value"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.regional_focus_normalizer_step_2.value"
+                },
+                "output_mapping": {
+                    "value": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "16": {
+        "18": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Get Regional Focus List",
@@ -445,10 +490,19 @@
             "mapping": {
                 "value": "action.regional_focus_normalizer_step_3.value"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.regional_focus_normalizer_step_3.value"
+                },
+                "output_mapping": {
+                    "value": []
+                }
+            },
             "delay_configuration": ""
         },
-        "17": {
+        "19": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Relevant Verticals Normalizer Step 1",
@@ -462,10 +516,19 @@
             "mapping": {
                 "input_value": "input.eic_fp_inv_relevant_verticals"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "input.eic_fp_inv_relevant_verticals"
+                },
+                "output_mapping": {
+                    "value": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "18": {
+        "20": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Relevant Verticals Normalizer Step 2",
@@ -479,10 +542,19 @@
             "mapping": {
                 "input_value": "action.relevant_verticals_normalizer_step_1.value"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.relevant_verticals_normalizer_step_1.value"
+                },
+                "output_mapping": {
+                    "value": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "19": {
+        "21": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Get Relevant Verticals List",
@@ -494,10 +566,19 @@
             "mapping": {
                 "value": "action.relevant_verticals_normalizer_step_2.value"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.relevant_verticals_normalizer_step_2.value"
+                },
+                "output_mapping": {
+                    "value": []
+                }
+            },
             "delay_configuration": ""
         },
-        "20": {
+        "22": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Preferred Stages Normalizer Step 1",
@@ -511,10 +592,19 @@
             "mapping": {
                 "input_value": "input.eic_fp_inv_preferred_stages"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "input.eic_fp_inv_preferred_stages"
+                },
+                "output_mapping": {
+                    "value": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "21": {
+        "23": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Preferred Stages Normalizer Step 2",
@@ -528,10 +618,19 @@
             "mapping": {
                 "input_value": "action.preferred_stages_normalizer_step_1.value"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.preferred_stages_normalizer_step_1.value"
+                },
+                "output_mapping": {
+                    "value": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "22": {
+        "24": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Get Preferred Stages List",
@@ -543,10 +642,19 @@
             "mapping": {
                 "value": "action.preferred_stages_normalizer_step_2.value"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.preferred_stages_normalizer_step_2.value"
+                },
+                "output_mapping": {
+                    "value": []
+                }
+            },
             "delay_configuration": ""
         },
-        "23": {
+        "25": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Ticket Size Range Normalizer Step 1",
@@ -560,10 +668,19 @@
             "mapping": {
                 "input_value": "input.eic_fp_inv_ticket_size_range"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "input.eic_fp_inv_ticket_size_range"
+                },
+                "output_mapping": {
+                    "value": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "24": {
+        "26": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Ticket Size Range Normalizer Step 2",
@@ -577,10 +694,19 @@
             "mapping": {
                 "input_value": "action.ticket_size_range_normalizer_step_1.value"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.ticket_size_range_normalizer_step_1.value"
+                },
+                "output_mapping": {
+                    "value": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "25": {
+        "27": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Get Ticket Size Range List",
@@ -592,10 +718,19 @@
             "mapping": {
                 "value": "action.ticket_size_range_normalizer_step_2.value"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.ticket_size_range_normalizer_step_2.value"
+                },
+                "output_mapping": {
+                    "value": []
+                }
+            },
             "delay_configuration": ""
         },
-        "26": {
+        "28": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Is Financial Partner",
@@ -610,10 +745,10 @@
                     "input.eic_fp_inv_rounds_lead"
                 ]
             },
-            "condition_configuration": "",
-            "delay_configuration": ""
+            "delay_configuration": "",
+            "condition_configuration": ""
         },
-        "27": {
+        "29": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Get domain from website",
@@ -627,10 +762,19 @@
             "mapping": {
                 "input_value": "input.eic_fp_inv_org_website"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "input.eic_fp_inv_org_website"
+                },
+                "output_mapping": {
+                    "value": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "28": {
+        "30": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Website Normalizer",
@@ -656,7 +800,7 @@
             },
             "delay_configuration": ""
         },
-        "29": {
+        "31": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Create or Update Investor Representative",
@@ -792,10 +936,19 @@
                 "variable_value_1": "",
                 "variable_value_2": ""
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "input.eic_fp_inv_email"
+                },
+                "output_mapping": {
+                    "contact_id": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "30": {
+        "32": {
             "pid": "0",
             "conditional_processing_group": "1",
             "title": "Create note for investor representative",
@@ -842,7 +995,7 @@
                 }
             ]
         },
-        "31": {
+        "33": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Set Investor Representative Subtype",
@@ -864,7 +1017,7 @@
             },
             "delay_configuration": ""
         },
-        "32": {
+        "34": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Create or Update Investor",
@@ -1004,10 +1157,19 @@
                 "variable_value_1": "",
                 "variable_value_2": ""
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.get_domain_from_website.value"
+                },
+                "output_mapping": {
+                    "contact_id": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "33": {
+        "35": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Set Investor Contact Subtype",
@@ -1029,7 +1191,7 @@
             },
             "delay_configuration": ""
         },
-        "34": {
+        "36": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Update organisation website",
@@ -1042,38 +1204,17 @@
                 "contact_id": "action.create_or_replace_investor.contact_id",
                 "url": "action.website_normalizer.value"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.website_normalizer.value"
+                },
+                "output_mapping": []
+            },
             "delay_configuration": ""
         },
-        "35": {
-            "pid": "0",
-            "conditional_processing_group": "0",
-            "title": "Link representative with investor",
-            "name": "link_representative_with_investor",
-            "type": "CreateOrUpdateRelationship",
-            "configuration": {
-                "relationship_type_id": "Investor at",
-                "set_start_date": "0",
-                "is_permission_a_b": "",
-                "is_permission_b_a": "",
-                "also_update_inactive": "0"
-            },
-            "mapping": {
-                "relationship_type_id": "",
-                "contact_id_a": "action.create_or_update_investor_representative.contact_id",
-                "contact_id_b": "action.create_or_replace_investor.contact_id",
-                "start_date": "",
-                "end_date": "",
-                "description": "",
-                "is_permission_a_b": "",
-                "is_permission_b_a": "",
-                "case_id": "",
-                "custom_EIC_Horizon_europe_Relationship_Horizon_Europe_Project": ""
-            },
-            "condition_configuration": "",
-            "delay_configuration": ""
-        },
-        "36": {
+        "37": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Get Case",
@@ -1086,44 +1227,124 @@
                 "custom_EU_Survey_Investor_Onboarding_Organisation_name": "input.eic_fp_inv_org_name",
                 "custom_EU_Survey_Investor_Onboarding_Organisation_domain": "action.get_domain_from_website.value"
             },
-            "condition_configuration": "",
-            "delay_configuration": ""
-        },
-        "37": {
-            "pid": "0",
-            "conditional_processing_group": "0",
-            "title": "Create Onboarding Case",
-            "name": "create_onboarding_case",
-            "type": "CreateCase",
-            "configuration": {
-                "case_type_id": "3",
-                "subject": "Onboarding",
-                "creator_id": "",
-                "case_status": "1"
-            },
-            "mapping": {
-                "contact_id": "action.create_or_replace_investor.contact_id",
-                "creator_id": "",
-                "case_status": "",
-                "subject": "",
-                "created_date": "",
-                "start_date": "",
-                "end_date": "",
-                "case_type_id": ""
-            },
             "condition_configuration": {
-                "name": "ParameterIsEmpty",
+                "name": "ParameterIsNotEmpty",
                 "configuration": [],
                 "parameter_mapping": {
-                    "parameter": "action.get_case.id"
+                    "parameter": "action.get_domain_from_website.value"
                 },
                 "output_mapping": {
-                    "case_id": ""
+                    "type_id": "",
+                    "subject": "",
+                    "start_date": "",
+                    "end_date": "",
+                    "details": "",
+                    "status_id": "",
+                    "is_deleted": "",
+                    "created_date": "",
+                    "modified_date": "",
+                    "id": "",
+                    "contact_id": "",
+                    "activity_id": "",
+                    "tag_id": "",
+                    "custom_EIC_Awardee_information_EIC_Title": "",
+                    "custom_EIC_Awardee_information_Organisation_PIC_number": "",
+                    "custom_EIC_Awardee_information_EIC_Project_ID": "",
+                    "custom_EIC_Awardee_information_EIC_Project_Acronym": "",
+                    "custom_EIC_Awardee_information_EIC_Project_Activity": "",
+                    "custom_EIC_Awardee_information_Project_Funding": "",
+                    "custom_EIC_Awardee_information_Project_Category": "",
+                    "custom_EIC_Awardee_information_Project_Funding_Type": "",
+                    "custom_EIC_Awardee_information_Project_Cut_Off_Date": "",
+                    "custom_Client_Roles_Investor": "",
+                    "custom_Client_Roles_EIC_Awardee": "",
+                    "custom_EU_Survey_Investor_Onboarding_Organisation_name": "",
+                    "custom_EU_Survey_Investor_Onboarding_Organisation_domain": "",
+                    "custom_Case_Note_Note": "",
+                    "custom_eic_sr_coaching_data_EU_Survey_Activity": "",
+                    "custom_eic_sr_coaching_data_support_required": "",
+                    "custom_eic_sr_coaching_data_main_challenge": "",
+                    "custom_eic_sr_community_data_EU_Survey_Activity": "",
+                    "custom_eic_sr_corporate_partnership_data_EU_Survey_Activity": "",
+                    "custom_eic_sr_corporate_partnership_data_partner_type": "",
+                    "custom_eic_sr_ecosystem_partnership_data_EU_Survey_Activity": "",
+                    "custom_eic_sr_ecosystem_partnership_data_support_interested_in": "",
+                    "custom_eic_sr_global_business_expansion_data_EU_Survey_Activity": "",
+                    "custom_eic_sr_global_business_expansion_data_markets": "",
+                    "custom_eic_sr_global_business_expansion_data_main_barrier": "",
+                    "custom_eic_sr_innonext_data_EU_Survey_Activity": "",
+                    "custom_eic_sr_innovation_procurement_data_EU_Survey_Activity": "",
+                    "custom_eic_sr_innovation_procurement_data_selling_to_public_private_buyers": "",
+                    "custom_eic_sr_innovation_procurement_data_where_are_you_in_the_process": "",
+                    "custom_eic_sr_international_trade_fairs_data_EU_Survey_Activity": "",
+                    "custom_eic_sr_international_trade_fairs_data_region": "",
+                    "custom_eic_sr_international_trade_fairs_data_type_of_events": "",
+                    "custom_eic_sr_venturematch_data_EU_Survey_Activity": "",
+                    "custom_eic_sr_venturematch_data_fundraising_support_needed": "",
+                    "custom_eic_sr_venturematch_data_fundraising_within": "",
+                    "custom_eic_sr_venturematch_data_How_did_you_learn_about_Venture_Match_": "",
+                    "custom_eic_sr_women_leadership_data_EU_Survey_Activity": ""
                 }
             },
             "delay_configuration": ""
         },
         "38": {
+            "pid": "0",
+            "conditional_processing_group": "1",
+            "title": "Create Onboarding Case For Investor",
+            "name": "create_onboarding_case_for_investor",
+            "type": "__conditional_processing_group__",
+            "configuration": [],
+            "mapping": [],
+            "condition_configuration": [
+                {
+                    "name": "ParameterIsEmpty",
+                    "configuration": [],
+                    "parameter_mapping": {
+                        "parameter": "action.get_case.id"
+                    },
+                    "description": "Case Not Exists",
+                    "link": "and"
+                },
+                {
+                    "name": "ParameterIsNotEmpty",
+                    "configuration": [],
+                    "parameter_mapping": {
+                        "parameter": "action.create_or_replace_investor.contact_id"
+                    },
+                    "description": "Investor Exists",
+                    "link": "and"
+                }
+            ],
+            "delay_configuration": "",
+            "actions": [
+                {
+                    "conditional_processing_group": "0",
+                    "title": "Create Onboarding Case",
+                    "name": "create_onboarding_case",
+                    "type": "CreateCase",
+                    "configuration": {
+                        "case_type_id": "3",
+                        "subject": "Onboarding",
+                        "creator_id": "",
+                        "case_status": "1"
+                    },
+                    "mapping": {
+                        "contact_id": "action.create_or_replace_investor.contact_id",
+                        "creator_id": "",
+                        "case_status": "",
+                        "subject": "",
+                        "created_date": "",
+                        "start_date": "",
+                        "end_date": "",
+                        "case_type_id": ""
+                    },
+                    "condition_configuration": "",
+                    "delay_configuration": ""
+                }
+            ]
+        },
+        "39": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Update Case Custom Data",
@@ -1131,23 +1352,56 @@
             "type": "CaseUpdateCustomData",
             "configuration": [],
             "mapping": {
-                "case_id": "action.create_onboarding_case.case_id",
+                "case_id": "action.create_onboarding_case_for_investor.create_onboarding_case.case_id",
+                "custom_EIC_Awardee_information_EIC_Title": "",
+                "custom_EIC_Awardee_information_Organisation_PIC_number": "",
+                "custom_EIC_Awardee_information_EIC_Project_ID": "",
+                "custom_EIC_Awardee_information_EIC_Project_Acronym": "",
+                "custom_EIC_Awardee_information_EIC_Project_Activity": "",
+                "custom_EIC_Awardee_information_Project_Funding": "",
+                "custom_EIC_Awardee_information_Project_Category": "",
+                "custom_EIC_Awardee_information_Project_Funding_Type": "",
+                "custom_EIC_Awardee_information_Project_Cut_Off_Date": "",
                 "custom_Client_Roles_Investor": "",
                 "custom_Client_Roles_EIC_Awardee": "",
                 "custom_EU_Survey_Investor_Onboarding_Organisation_name": "input.eic_fp_inv_org_name",
-                "custom_EU_Survey_Investor_Onboarding_Organisation_domain": "action.get_domain_from_website.value"
+                "custom_EU_Survey_Investor_Onboarding_Organisation_domain": "action.get_domain_from_website.value",
+                "custom_Case_Note_Note": "",
+                "custom_eic_sr_coaching_data_EU_Survey_Activity": "",
+                "custom_eic_sr_coaching_data_support_required": "",
+                "custom_eic_sr_coaching_data_main_challenge": "",
+                "custom_eic_sr_community_data_EU_Survey_Activity": "",
+                "custom_eic_sr_corporate_partnership_data_EU_Survey_Activity": "",
+                "custom_eic_sr_corporate_partnership_data_partner_type": "",
+                "custom_eic_sr_ecosystem_partnership_data_EU_Survey_Activity": "",
+                "custom_eic_sr_ecosystem_partnership_data_support_interested_in": "",
+                "custom_eic_sr_global_business_expansion_data_EU_Survey_Activity": "",
+                "custom_eic_sr_global_business_expansion_data_markets": "",
+                "custom_eic_sr_global_business_expansion_data_main_barrier": "",
+                "custom_eic_sr_innonext_data_EU_Survey_Activity": "",
+                "custom_eic_sr_innovation_procurement_data_EU_Survey_Activity": "",
+                "custom_eic_sr_innovation_procurement_data_selling_to_public_private_buyers": "",
+                "custom_eic_sr_innovation_procurement_data_where_are_you_in_the_process": "",
+                "custom_eic_sr_international_trade_fairs_data_EU_Survey_Activity": "",
+                "custom_eic_sr_international_trade_fairs_data_region": "",
+                "custom_eic_sr_international_trade_fairs_data_type_of_events": "",
+                "custom_eic_sr_venturematch_data_EU_Survey_Activity": "",
+                "custom_eic_sr_venturematch_data_fundraising_support_needed": "",
+                "custom_eic_sr_venturematch_data_fundraising_within": "",
+                "custom_eic_sr_venturematch_data_How_did_you_learn_about_Venture_Match_": "",
+                "custom_eic_sr_women_leadership_data_EU_Survey_Activity": ""
             },
             "condition_configuration": {
                 "name": "ParameterIsNotEmpty",
                 "configuration": [],
                 "parameter_mapping": {
-                    "parameter": "action.create_onboarding_case.case_id"
+                    "parameter": "action.create_onboarding_case_for_investor.create_onboarding_case.case_id"
                 },
                 "output_mapping": []
             },
             "delay_configuration": ""
         },
-        "39": {
+        "40": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Investor Get by ID",
@@ -1157,10 +1411,176 @@
             "mapping": {
                 "contact_id": "action.create_or_replace_investor.contact_id"
             },
-            "condition_configuration": "",
+            "condition_configuration": {
+                "name": "ParameterIsNotEmpty",
+                "configuration": [],
+                "parameter_mapping": {
+                    "parameter": "action.create_or_replace_investor.contact_id"
+                },
+                "output_mapping": {
+                    "id": "",
+                    "type": "",
+                    "external_identifier": "",
+                    "display_name": "",
+                    "organization_name": "",
+                    "sub_type": "",
+                    "first_name": "",
+                    "middle_name": "",
+                    "last_name": "",
+                    "do_not_email": "",
+                    "do_not_phone": "",
+                    "do_not_mail": "",
+                    "do_not_sms": "",
+                    "do_not_trade": "",
+                    "is_opt_out": "",
+                    "legal_identifier": "",
+                    "sort_name": "",
+                    "nick_name": "",
+                    "legal_name": "",
+                    "image_URL": "",
+                    "preferred_communication_method": "",
+                    "preferred_language": "",
+                    "hash": "",
+                    "api_key": "",
+                    "source": "",
+                    "prefix_id": "",
+                    "suffix_id": "",
+                    "formal_title": "",
+                    "communication_style_id": "",
+                    "email_greeting_id": "",
+                    "email_greeting_custom": "",
+                    "email_greeting_display": "",
+                    "postal_greeting_id": "",
+                    "postal_greeting_custom": "",
+                    "postal_greeting_display": "",
+                    "addressee_id": "",
+                    "addressee_custom": "",
+                    "addressee_display": "",
+                    "job_title": "",
+                    "gender_id": "",
+                    "birth_date": "",
+                    "is_deceased": "",
+                    "deceased_date": "",
+                    "household_name": "",
+                    "primary_contact_id": "",
+                    "sic_code": "",
+                    "user_unique_id": "",
+                    "employer_id": "",
+                    "is_deleted": "",
+                    "created_date": "",
+                    "modified_date": "",
+                    "preferred_mail_format": "",
+                    "address_id": "",
+                    "street_address": "",
+                    "supplemental_address_1": "",
+                    "supplemental_address_2": "",
+                    "supplemental_address_3": "",
+                    "current_employer": "",
+                    "city": "",
+                    "postal_code_suffix": "",
+                    "postal_code": "",
+                    "geo_code_1": "",
+                    "geo_code_2": "",
+                    "state_province_id": "",
+                    "state_province_name": "",
+                    "state_province": "",
+                    "country_id": "",
+                    "country": "",
+                    "worldregion_id": "",
+                    "worldregion": "",
+                    "phone_id": "",
+                    "phone": "",
+                    "phone_type_id": "",
+                    "provider_id": "",
+                    "email_id": "",
+                    "email": "",
+                    "on_hold": "",
+                    "im": "",
+                    "im_id": "",
+                    "uf_user": "",
+                    "birth_date_low": "",
+                    "birth_date_high": "",
+                    "deceased_date_low": "",
+                    "deceased_date_high": "",
+                    "street_number": "",
+                    "street_name": "",
+                    "street_type": "",
+                    "street_unit": "",
+                    "county_id": "",
+                    "manual_geo_code": "",
+                    "name": "",
+                    "master_id": "",
+                    "world_region": "",
+                    "custom_Investment_Focus_Preferred_Stages": [],
+                    "custom_Investment_Focus_Relevant_Verticals": [],
+                    "custom_Investment_Focus_Role": [],
+                    "custom_Investment_Focus_Geographical_Focus": [],
+                    "custom_EIC_Awardee_representative_eulogin": "",
+                    "custom_EU_Survey_Company_Data_CEO_or_project_leader_gender": "",
+                    "custom_EU_Survey_Company_Data_Founder_Gender": "",
+                    "custom_EU_Survey_Company_Data_CRL": [],
+                    "custom_EU_Survey_Company_Data_BRL": [],
+                    "custom_EU_Survey_Company_Data_FRL": [],
+                    "custom_EU_Survey_Company_Data_Sector": [],
+                    "custom_EU_Survey_Company_Data_TRL": [],
+                    "custom_Activity_related_Trusted_Investor_Network_TIN_": "",
+                    "custom_Activity_related_Onboarded": "",
+                    "custom_Activity_related_Origin": "",
+                    "custom_General_Company_Info_Investor_Type": [],
+                    "custom_General_Company_Info_Preferred_Stages": [],
+                    "custom_General_Company_Info_Relevant_Verticals": [],
+                    "custom_General_Company_Info_Geographical_Focus": [],
+                    "custom_General_Company_Info_Software_Focus": [],
+                    "custom_General_Company_Info_Investment_Lead_Role": "",
+                    "custom_General_Company_Info_Co_investments_with_public_sector": "",
+                    "custom_General_Company_Info__of_investments_made_in_vertical_in_the_last_2_years": "",
+                    "custom_General_Company_Info_Financial_Partner": "",
+                    "custom_EIC_Organisation_identifiers_SMEDId": "",
+                    "custom_EIC_Organisation_identifiers_PIC": "",
+                    "custom_EIC_Organisation_identifiers_Company_Domain_Name": "",
+                    "custom_EIC_Organisation_identifiers_LinkedIn_URL": "",
+                    "custom_EIC_Awardee_Additionnal_Information_Program": "",
+                    "custom_EIC_Awardee_Additionnal_Information_Research_organisation": "",
+                    "custom_EIC_Awardee_Additionnal_Information_Large_research_infrastructure": "",
+                    "custom_EIC_Awardee_Additionnal_Information_Non_profit_organisation": "",
+                    "custom_EIC_Awardee_Additionnal_Information_Public_body": "",
+                    "custom_EIC_Awardee_Additionnal_Information_International_organisation": "",
+                    "custom_EIC_Awardee_Additionnal_Information_European_interest": "",
+                    "custom_EIC_Awardee_Additionnal_Information_Legal_status": "",
+                    "custom_EIC_Awardee_Additionnal_Information_SME_vs_mid_cap_status": "",
+                    "custom_EIC_Awardee_Additionnal_Information_SME_status_type": "",
+                    "custom_EIC_Awardee_Additionnal_Information_higher_or_secondary_education_establishment": "",
+                    "custom_EIC_Awardee_Additionnal_Information_Legal_personality": "",
+                    "custom_Financial_information_Funds_Vintage_Year": "",
+                    "custom_Financial_information_Ticket_Size_Range_": [],
+                    "custom_Financial_information_Estimated_Dry_Powder_": "",
+                    "custom_Financial_information_Current_Fund_Size_": "",
+                    "custom_EIC_Fundraising_Assessment_Amount_Currently_Raising": "",
+                    "custom_EIC_Fundraising_Assessment_Current_Runway_Months": "",
+                    "custom_EIC_Fundraising_Assessment_Raised_Capital_Before": "",
+                    "custom_EIC_Fundraising_Assessment_Current_Key_Investors": "",
+                    "custom_EIC_Fundraising_Assessment_Total_Amount_Raised": "",
+                    "custom_EIC_Fundraising_Assessment_Target_Close_Date": "",
+                    "custom_EIC_Fundraising_Assessment_Intended_Use_Of_Funds": "",
+                    "custom_EIC_Fundraising_Assessment_Link_Pitchdeck": "",
+                    "custom_EIC_Fundraising_Assessment_Link_Financial_Model": "",
+                    "custom_EIC_Fundraising_Assessment_Link_Data_Room": "",
+                    "custom_EIC_Fundraising_Assessment_Dealroom_Profile": "",
+                    "custom_EIC_Fundraising_Assessment_Country_Of_Incorporation": "",
+                    "custom_EIC_Fundraising_Assessment_Primary_Sector_Cluster": "",
+                    "custom_EIC_Fundraising_Assessment_Current_Fundraising_Round": "",
+                    "custom_EIC_Fundraising_Assessment_Priorities": [],
+                    "custom_VentureMatch_Fields_Capacity": "",
+                    "custom_VentureMatch_Fields_Pitch_Deck2": "",
+                    "custom_VentureMatch_Fields_C_Level_Team2": "",
+                    "custom_VentureMatch_Fields_Data_Room2": "",
+                    "custom_VentureMatch_Fields_Financial_Model2": "",
+                    "custom_VentureMatch_Fields_Readiness_Score": ""
+                }
+            },
             "delay_configuration": ""
         },
-        "40": {
+        "41": {
             "pid": "0",
             "conditional_processing_group": "1",
             "title": "Consolidation Rules - Investor Current Fund Size",
@@ -1208,7 +1628,7 @@
                 }
             ]
         },
-        "41": {
+        "42": {
             "pid": "0",
             "conditional_processing_group": "1",
             "title": "Consolidation Rules - Investor Dry Powder",
@@ -1256,7 +1676,7 @@
                 }
             ]
         },
-        "42": {
+        "43": {
             "pid": "0",
             "conditional_processing_group": "1",
             "title": "Consolidation Rules - Investor Lead Rounds",
@@ -1321,7 +1741,7 @@
                 }
             ]
         },
-        "43": {
+        "44": {
             "pid": "0",
             "conditional_processing_group": "1",
             "title": "Consolidation Rules - Investor Vintage Year",
@@ -1434,7 +1854,7 @@
                 }
             ]
         },
-        "44": {
+        "45": {
             "pid": "0",
             "conditional_processing_group": "0",
             "title": "Investor - Update Custom Data",
@@ -1481,52 +1901,74 @@
                 "custom_Financial_information_Estimated_Dry_Powder_": "action.consolidation_rules_investor_dry_powder.keep_maximum_dry_powder.value",
                 "custom_Financial_information_Current_Fund_Size_": "action.consolidation_rules_investor_current_fund_size.keep_maximum_current_fund_size.value"
             },
-            "condition_configuration": "",
-            "delay_configuration": ""
-        },
-        "43": {
-            "pid": "0",
-            "conditional_processing_group": "0",
-            "title": "Set Investor Representative Subtype",
-            "name": "set_investor_representative_subtype",
-            "type": "SetContactSubType",
-            "configuration": {
-                "contact_sub_type": "Investor_Representative"
-            },
-            "mapping": {
-                "contact_id": "action.create_or_update_investor_representative.contact_id"
-            },
             "condition_configuration": {
                 "name": "ParameterIsNotEmpty",
                 "configuration": [],
                 "parameter_mapping": {
-                    "parameter": "action.create_or_update_investor_representative.contact_id"
+                    "parameter": "action.investor_get_by_id.id"
                 },
                 "output_mapping": []
             },
             "delay_configuration": ""
         },
-        "44": {
+        "46": {
             "pid": "0",
-            "conditional_processing_group": "0",
-            "title": "Set Investor Subtype",
-            "name": "set_investor_subtype",
-            "type": "SetContactSubType",
-            "configuration": {
-                "contact_sub_type": "Investor"
-            },
-            "mapping": {
-                "contact_id": "action.create_or_replace_investor.contact_id"
-            },
-            "condition_configuration": {
-                "name": "ParameterIsNotEmpty",
-                "configuration": [],
-                "parameter_mapping": {
-                    "parameter": "action.create_or_replace_investor.contact_id"
+            "conditional_processing_group": "1",
+            "title": "Link Investor With Investor Representative",
+            "name": "link_investor_with_investor_representative",
+            "type": "__conditional_processing_group__",
+            "configuration": [],
+            "mapping": [],
+            "condition_configuration": [
+                {
+                    "name": "ParameterIsNotEmpty",
+                    "configuration": [],
+                    "parameter_mapping": {
+                        "parameter": "action.create_or_update_investor_representative.contact_id"
+                    },
+                    "description": "Investor Representative Exists",
+                    "link": "and"
                 },
-                "output_mapping": []
-            },
-            "delay_configuration": ""
+                {
+                    "name": "ParameterIsNotEmpty",
+                    "configuration": [],
+                    "parameter_mapping": {
+                        "parameter": "action.create_or_replace_investor.contact_id"
+                    },
+                    "description": "Investor Exists",
+                    "link": "and"
+                }
+            ],
+            "delay_configuration": "",
+            "actions": [
+                {
+                    "conditional_processing_group": "0",
+                    "title": "Link representative with investor",
+                    "name": "link_representative_with_investor",
+                    "type": "CreateOrUpdateRelationship",
+                    "configuration": {
+                        "relationship_type_id": "Investor at",
+                        "set_start_date": "0",
+                        "is_permission_a_b": "",
+                        "is_permission_b_a": "",
+                        "also_update_inactive": "0"
+                    },
+                    "mapping": {
+                        "relationship_type_id": "",
+                        "contact_id_a": "action.create_or_update_investor_representative.contact_id",
+                        "contact_id_b": "action.create_or_replace_investor.contact_id",
+                        "start_date": "",
+                        "end_date": "",
+                        "description": "",
+                        "is_permission_a_b": "",
+                        "is_permission_b_a": "",
+                        "case_id": "",
+                        "custom_EIC_Horizon_europe_Relationship_Horizon_Europe_Project": ""
+                    },
+                    "condition_configuration": "",
+                    "delay_configuration": ""
+                }
+            ]
         }
     },
     "default_data_inputs": [],

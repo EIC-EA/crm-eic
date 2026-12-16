@@ -110,7 +110,7 @@ function __nc_automations_hard_delete_individuals(int $objectId) {
       ->first();
     if ($ind) {
       $idToString = strval($ind['id']);
-      if (in_array('Investor_Representative', $ind['contact_sub_type'])) {
+      if ($ind['contact_sub_type'] && in_array('Investor_Representative', (array) $ind['contact_sub_type'])) {
         $syncHelper->invalidateInvestorAtRelationshipFromDeletedIndividual($idToString);
         $syncHelper->syncOrganizationCustomFields($idToString);
       }
@@ -137,6 +137,23 @@ function nc_automations_civicrm_post($op, $objectName, $objectId, &$objectRef) {
     }
   }
 
+  // In nc_automations_civicrm_post
+  if ($objectName === 'Contact' && $op === 'merge') {
+    try {
+      $ind = Civi\Api4\Contact::get()
+        ->addWhere('id', '=', $objectId)
+        ->execute()
+        ->first();
+
+      if ($ind && in_array('Investor_Representative', (array) $ind['contact_sub_type'])) {
+        $syncHelper = CRM_NcAutomations_Helper_OrganizationSyncHelper::getHelper();
+        $syncHelper->syncOrganizationCustomFields($objectId);
+      }
+    } catch (Exception $e) {
+      Civi::log()->error($e->getMessage());
+    }
+  }
+
   //post trashing (soft delete) individual.
   if ($objectName === 'Individual' && $op === 'edit') {
     try {
@@ -147,7 +164,7 @@ function nc_automations_civicrm_post($op, $objectName, $objectId, &$objectRef) {
 
       if ($ind) {
         if ($ind["is_deleted"]
-          && in_array('Investor_Representative', $ind['contact_sub_type'])) {
+          && in_array('Investor_Representative', (array) $ind['contact_sub_type'])) {
           $syncHelper = CRM_NcAutomations_Helper_OrganizationSyncHelper::getHelper();
           $syncHelper->invalidateInvestorAtRelationshipFromDeletedIndividual($objectId);
           $syncHelper->syncOrganizationCustomFields($objectId);
@@ -156,7 +173,6 @@ function nc_automations_civicrm_post($op, $objectName, $objectId, &$objectRef) {
     } catch (Exception $e) {
       Civi::log()->error($e->getMessage());
     }
-
   }
 }
 

@@ -1,6 +1,6 @@
 ARG PHP_VERSION=8.4
 # Comment to force rebuild
-ARG DRUPAL_VERSION=11.4
+ARG DRUPAL_VERSION=11.5
 ARG ENV
 
 FROM drupal:${DRUPAL_VERSION}-php${PHP_VERSION}-fpm
@@ -102,7 +102,7 @@ RUN set -eux; \
 	# civicrm-core pins phpoffice/phpspreadsheet to ^5 <5.10, and every version in
 	# that range has security advisories, so Composer blocks it. Ignore advisories
 	# for this one package only until CiviCRM ships a release allowing a fixed version.
-	composer config policy.advisories.ignore '["phpoffice/phpspreadsheet"]' --json && \
+	composer config policy.advisories.ignore '["phpoffice/phpspreadsheet", "tecnickcom/tcpdf"]' --json && \
 	# Install CiviCRM core
 	composer require civicrm/civicrm-core:^${CIVICRM_VERSION} && \
 	composer config --no-plugins allow-plugins.civicrm/civicrm-asset-plugin true && \
