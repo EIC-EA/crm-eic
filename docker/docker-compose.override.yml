@@ -1,0 +1,50 @@
+# Rootless podman override (merged automatically by podman-compose / `docker compose`).
+#
+# php: maps your host user to www-data (33:33) inside the container and runs
+# php-fpm as www-data. Files php creates in bind mounts are owned by YOUR host
+# user; your host files appear as www-data inside the container.
+#
+# drupal_web: podman-compose does not support `volumes_from`, so apache never
+# received php's anonymous /var/www/html volume (403 on /). A named volume shared
+# by both services replaces it. `!override` replaces php's volume list instead of
+# appending to it, so the full list from docker-compose.yml is repeated here;
+# keep it in sync when adding bind mounts there.
+services:
+  php:
+    userns_mode: "keep-id:uid=33,gid=33"
+    user: "33:33"
+    environment:
+      # www-data's HOME (/var/www) is root-owned in the image. cv, drush and
+      # composer write state under $HOME (~/.cv/upgrade, ~/.drush, ...), so point
+      # it at a writable dir. Local only; the image itself is left unchanged.
+      HOME: /tmp
+    volumes: !override
+      - drupal_web:/var/www/html
+      - ../lib/civicrm-ext/eic_config:/opt/drupal/civicrm-ext/eic_config:bind
+      - ../lib/civicrm-ext/nc_config:/opt/drupal/civicrm-ext/nc_config:bind
+      - ../lib/civicrm-ext/eic_import:/opt/drupal/civicrm-ext/eic_import:bind
+      - ../lib/civicrm-ext/eic_eu_survey_form_processor:/opt/drupal/civicrm-ext/eic_eu_survey_form_processor:bind
+      - ../lib/civicrm-ext/nc_automations:/opt/drupal/civicrm-ext/nc_automations:bind
+      - ../lib/civicrm-ext/eic_fp_action_provider:/opt/drupal/civicrm-ext/eic_fp_action_provider:bind
+      - ../lib/civicrm-ext/eic_calculated_fields:/opt/drupal/civicrm-ext/eic_calculated_fields:bind
+      - ../lib/civicrm-ext/eic_importer:/opt/drupal/civicrm-ext/eic_importer:bind
+      - ../lib/civicrm-ext/eic_anonymiser:/opt/drupal/civicrm-ext/eic_anonymiser:bind
+      - ../lib/drupal-modules:/opt/drupal/web/modules/custom:bind
+      - ../lib/tmp:/opt/drupal/tmp:bind
+      - ../lib/config:/opt/drupal/config:bind
+      - ../../crm-eic-private_files:/opt/drupal/private_files
+
+  apache:
+    # php must mount drupal_web first so the volume gets populated from the php
+    # image (apache's /var/www/html is empty and would otherwise "win" the copy-up)
+    depends_on:
+      php:
+        condition: service_started
+    volumes:
+      - drupal_web:/var/www/html
+      # custom modules are bind-mounted over the web root in php; apache needs
+      # them too to serve their CSS/JS/images
+      - ../lib/drupal-modules:/var/www/html/modules/custom:bind
+
+volumes:
+  drupal_web:

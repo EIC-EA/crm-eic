@@ -1,0 +1,24 @@
+<?php
+
+/**
+ * @file
+ * EIC EU Login single user module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_views_data_alter().
+ *
+ * Exposes the first/last name of the linked CiviCRM contact as a Views field
+ * on users (Drupal users have no name fields of their own).
+ */
+function eic_user_management_views_data_alter(array &$data): void {
+  $data['users_field_data']['eic_civicrm_name'] = [
+    'title' => t('CiviCRM contact name'),
+    'help' => t('First and last name of the CiviCRM contact linked to the user.'),
+    'field' => [
+      'id' => 'eic_civicrm_name',
+    ],
+  ];
+}

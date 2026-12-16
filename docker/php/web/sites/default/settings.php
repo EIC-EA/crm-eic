@@ -912,6 +912,11 @@ $settings['uuid'] = '29152bc4-9bfc-459f-bd17-d7c3ad64b4ec';
 if (extension_loaded('redis') && file_exists($app_root . '/modules/contrib/redis/src/Cache/CacheBackendFactory.php')) {
   $class_loader->addPsr4('Drupal\\redis\\', 'modules/contrib/redis/src');
 
+  // Register the redis services, even when the redis module is not enabled yet.
+  // Without this the container has no "cache.backend.redis" service until the
+  // module is enabled. Supported by the redis module README.
+  $settings['container_yamls'][] = 'modules/contrib/redis/redis.services.yml';
+
   $settings['redis.connection']['host'] = getenv('REDIS_HOST');
   $settings['redis.connection']['port'] = getenv('REDIS_PORT');
   $settings['cache']['default'] = 'cache.backend.redis';

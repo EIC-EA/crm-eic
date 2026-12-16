@@ -1,0 +1,6 @@
+eic_user_management.add_single:
+  title: 'Add single EU Login user'
+  route_name: eic_user_management.add_single
+  appears_on:
+    - entity.user.collection
+  weight: 2
