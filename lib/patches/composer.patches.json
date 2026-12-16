@@ -1,0 +1,21 @@
+{
+  "patches": {
+    "civicrm/civicrm-core": {
+      "CiviCRM Core - ClassScanner index cache fix (backport of upstream PR #37167, not yet released); REMOVE this patch once released.": "./patches/civicrm/classscanner_index_cache_missing_break.patch",
+      "CiviCRM Core - APIv4/SearchKit: enforce ACL contact cache with JOINs instead of IN subqueries": "./patches/civicrm/core_api4_acl_cache_joins.patch"
+    },
+    "civicrm-ext/ses": {
+      "SES - use the sdk in the ECS container to retrieve the parameters": "./patches/civicrm/ses_aws_alternative_credentials.patch"
+    },
+    "civicrm-ext/civirules": {
+      "CiviRules - CRM_Civirules_BAO_CiviRulesRuleContidion argument #1 type error fix": "./patches/civicrm/civirules-type-cast-fix.patch",
+      "CiviRules - PreData: skip CustomValue.get for entities without custom data (silences PHP 8.1+ Exception $code deprecation on Website triggers)": "./patches/civicrm/civirules_predata_skip_noncustom_entity.patch"
+    },
+    "civicrm-ext/advimport": {
+      "Advanced Import - Set batches size": "./patches/civicrm/advimport_max_batch.patch"
+    },
+    "civicrm-ext/form-processor": {
+      "Form Processor 3.3.2 - fix nullable types": "./patches/civicrm/form_processor_332_nullable.patch"
+    }
+  }
+}

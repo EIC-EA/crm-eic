@@ -1,0 +1,218 @@
+{
+    "_comment" : " Reference: https://civicrm.org/blog/bradleyt/composer-installers-and-civicrm",
+    "extra" : { 
+        "installer-paths" : {
+            "civicrm-ext/{$name}" : ["type:civicrm-ext"]
+        }
+    },
+    "repositories": [
+        {
+            "name": "civicalendar",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/civicalendar",
+                "version": "3.5.5",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://lab.civicrm.org/extensions/civicalendar/-/archive/3.5.5/civicalendar-3.5.5.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "civirules",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/civirules",
+                "version": "3.44.0",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://lab.civicrm.org/extensions/civirules/-/archive/3.44.0/civirules-3.44.0.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "contactlayout",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/contactlayout",
+                "version": "3.0.5",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://lab.civicrm.org/extensions/contactlayout/-/archive/3.0.5/contactlayout-3.0.5.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "exportpermission",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/exportpermission",
+                "version": "1.4",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://github.com/progressivetech/net.ourpowerbase.exportpermission/archive/1.4.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "action-provider",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/action-provider",
+                "version": "1.203",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://lab.civicrm.org/extensions/action-provider/-/archive/1.203/action-1.203.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "sqltasks",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/sqltasks",
+                "version": "3.0.0",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://github.com/systopia/de.systopia.sqltasks/releases/download/3.0.0/de.systopia.sqltasks-3.0.0.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "form-processor",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/form-processor",
+                "version": "3.3.2",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://lab.civicrm.org/extensions/form-processor/-/archive/3.3.2/form-processor-3.3.2.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "aip",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/aip",
+                "version": "1.4.0",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://github.com/systopia/aip/releases/download/1.4.0/aip-1.4.0.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "activitytypeacl",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/activitytypeacl",
+                "version": "1.6.1",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://lab.civicrm.org/extensions/activitytypeacl/-/archive/1.6.1/activitytypeacl-1.6.1.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "configitems",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/configitems",
+                "version": "2.1.0",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://lab.civicrm.org/extensions/configitems/-/archive/2.1.0/configitems-2.1.0.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "eck",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/eck",
+                "version": "1.0.1",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://github.com/systopia/de.systopia.eck/archive/1.0.1.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "ses",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/ses",
+                "version": "1.5.0",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://lab.civicrm.org/extensions/ses/-/archive/1.5.0/ses-1.5.0.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "advimportformprocessor",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/advimportformprocessor",
+                "version": "1.1.2",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://lab.civicrm.org/extensions/advimportformprocessor/-/archive/1.1.2/advimportformprocessor-1.1.2.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "xcm",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/xcm",
+                "version": "1.15.0",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://github.com/systopia/de.systopia.xcm/archive/refs/tags/1.15.0.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "advimport",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/advimport",
+                "version": "1.6.2",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://lab.civicrm.org/extensions/advimport/-/archive/master/advimport-master.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "name": "signatures",
+            "type": "package",
+            "package": {
+                "name": "civicrm-ext/signatures",
+                "version": "1.4.0",
+                "type": "civicrm-ext",
+                "dist": {
+                    "url": "https://github.com/systopia/de.systopia.signatures/releases/download/1.4.0/de.systopia.signatures-1.4.0.zip",
+                    "type": "zip"
+                }
+            }
+        }
+    ]
+}
