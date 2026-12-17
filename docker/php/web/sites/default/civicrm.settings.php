@@ -728,3 +728,7 @@ $civicrm_setting['domain']['timeInputFormat'] = '2';
 $civicrm_setting['domain']['dateformatshortdate'] = '%d/%m/%Y';
 $civicrm_setting['domain']['dateformatFinancialBatch'] = '%d/%m/%Y';
 
+// display preferences
+$civicrm_setting['domain']['empoweredBy'] = 0;
+$civicrm_setting['domain']['contact_summary_tab_counts'] = 0;
+$civicrm_setting['domain']['contact_edit_options'] = [1, 2, 3, 4, 6, 7, 8, 11, 12, 14, 15, 16, 17];
