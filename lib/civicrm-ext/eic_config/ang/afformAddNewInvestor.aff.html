@@ -1,9 +1,28 @@
 <af-form ctrl="afform">
-  <af-entity data="{source: 'Add new investor', contact_sub_type: ['Investor']}" type="Organization" name="Organization1" label="Organization 1" actions="{create: true, update: false}" security="RBAC" />
+  <af-entity data="{source: 'New investor', contact_sub_type: ['Investor_Representative']}" type="Individual" name="Individual1" label="Individual 1" actions="{create: true, update: true}" security="RBAC" contact-dedupe="Individual.Unsupervised" />
+  <af-entity security="FBAC" type="Relationship" name="Relationship1" label="Relationship 1" actions="{create: true, update: true}" data="{contact_id_a: 'Individual1', contact_id_b: 'Organization1', relationship_type_id: 20}" />
+  <af-entity data="{source: 'New investor', contact_sub_type: ['Investor']}" type="Organization" name="Organization1" label="Organization 1" actions="{create: true, update: true}" security="RBAC" contact-dedupe="Organization.Unsupervised" />
   <fieldset af-fieldset="Organization1" class="af-container" af-title="Organization 1">
     <div actions="{update: true, delete: true}" class="af-container">
       <div class="af-container af-layout-inline">
-        <af-field name="organization_name" />
+        <af-field name="organization_name" defn="{required: true, input_attrs: {}}" />
+      </div>
+      <div af-join="Website" af-repeat="Add" af-copy="Copy" min="1" actions="{update: true, delete: true}">
+        <div class="af-container af-layout-inline">
+          <af-field name="url" defn="{required: true, input_attrs: {}, afform_default: 'https://'}" />
+          <af-field name="website_type_id" defn="{afform_default: 2, input_attrs: {}}" />
+        </div>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset af-fieldset="Individual1" class="af-container" af-title="Linked contact">
+    <af-field name="first_name" af-required="([[&amp;quot;OR&amp;quot;,[[&amp;quot;Individual1[0][fields][last_name]&amp;quot;,&amp;quot;IS NOT EMPTY&amp;quot;],[&amp;quot;Individual1[0][joins][Email][0][email]&amp;quot;,&amp;quot;IS NOT EMPTY&amp;quot;]]]])" />
+    <af-field name="last_name" af-required="([[&amp;quot;OR&amp;quot;,[[&amp;quot;Individual1[0][fields][first_name]&amp;quot;,&amp;quot;IS NOT EMPTY&amp;quot;],[&amp;quot;Individual1[0][joins][Email][0][email]&amp;quot;,&amp;quot;IS NOT EMPTY&amp;quot;]]]])" />
+    <div af-join="Email" af-repeat="Add" af-copy="Copy" min="1" actions="{update: true, delete: true}" af-if="([[&amp;quot;OR&amp;quot;,[[&amp;quot;Individual1[0][fields][first_name]&amp;quot;,&amp;quot;IS NOT EMPTY&amp;quot;],[&amp;quot;Individual1[0][fields][last_name]&amp;quot;,&amp;quot;IS NOT EMPTY&amp;quot;]]]])">
+      <div class="af-container af-layout-inline">
+        <af-field name="email" />
+        <af-field name="location_type_id" defn="{afform_default: 3, input_attrs: {}, required: false}" />
+        <af-field name="is_primary" defn="{afform_default: true}" />
       </div>
     </div>
   </fieldset>

@@ -36,9 +36,11 @@ return [
             'GROUP_FIRST(Case_CaseActivity_Activity_01.subject ORDER BY Case_CaseActivity_Activity_01.activity_date_time DESC) AS GROUP_FIRST_Case_CaseActivity_Activity_01_9e1208b2c4dc4cc2',
             'GROUP_FIRST(Case_CaseActivity_Activity_02.subject ORDER BY Case_CaseActivity_Activity_01.activity_date_time ASC) AS GROUP_FIRST_Case_CaseActivity_Activity_02_46cf26178f627c1c',
             'eic_sr_venturematch_data.How_did_you_learn_about_Venture_Match_',
+            'eic_sr_venturematch_data.EIC_VentureMatch_Recommended_By:label',
             'start_date',
             'Case_CaseContact_Contact_01.display_name',
             'Case_CaseContact_Contact_01.EU_Survey_Company_Data.Sector:label',
+            'GROUP_CONCAT(DISTINCT Case_CaseContact_Contact_01_Contact_RelationshipCache_Contact_01.EIC_Fundraising_Assessment.Primary_Sector_Cluster:label) AS GROUP_CONCAT_Case_CaseContact_Contact_01_C532856819df7b838',
             'Case_CaseContact_Contact_01.EIC_Fundraising_Assessment.Current_Fundraising_Round:label',
             'Case_CaseContact_Contact_01.EIC_Fundraising_Assessment.Current_Runway_Months',
             'Case_CaseContact_Contact_01.EIC_Fundraising_Assessment.Amount_Currently_Raising',
@@ -414,8 +416,8 @@ return [
             ],
             [
               'type' => 'field',
-              'key' => 'eic_sr_venturematch_data.How_did_you_learn_about_Venture_Match_',
-              'label' => 'Recommended by',
+              'key' => 'eic_sr_venturematch_data.EIC_VentureMatch_Recommended_By:label',
+              'label' => E::ts('Recommended by'),
               'sortable' => TRUE,
             ],
             [
@@ -1190,8 +1192,8 @@ return [
             ],
             [
               'type' => 'field',
-              'key' => 'eic_sr_venturematch_data.How_did_you_learn_about_Venture_Match_',
-              'label' => 'Recommended by',
+              'key' => 'eic_sr_venturematch_data.EIC_VentureMatch_Recommended_By:label',
+              'label' => E::ts('Recommended By'),
               'sortable' => TRUE,
             ],
             [

@@ -99,7 +99,7 @@ return [
       'values' => [
         'custom_group_id.name' => 'eic_sr_venturematch_data',
         'name' => 'How_did_you_learn_about_Venture_Match_',
-        'label' => 'Recommended by',
+        'label' => 'Recommended by (other)',
         'data_type:name' => 'Alphanumeric',
         'html_type:name' => 'Single-line input field (text or numeric)',
         'text_length' => 255,
