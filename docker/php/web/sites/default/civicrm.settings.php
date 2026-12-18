@@ -658,7 +658,7 @@ require_once 'CRM/Core/ClassLoader.php';
 CRM_Core_ClassLoader::singleton()->register();
 
 # Disable automatic installations of extension
-global $civicrm_setting;$civicrm_setting['Extension Preferences']['ext_repo_url'] = false;
+$civicrm_setting['Extension Preferences']['ext_repo_url'] = false;
 
  // Override the extensions directory.
 $civicrm_setting['domain']['extensionsDir'] = '/opt/drupal/civicrm-ext';
@@ -715,3 +715,20 @@ $civicrm_setting['domain']['import_batch_size'] = 10;
 
 // Send CiviCRM logs to the CMS (Drupal) log
 $civicrm_setting['domain']['userFrameworkLogging'] = 1;
+
+// date and time settings
+$civicrm_setting['domain']['weekBegins'] = '1';
+$civicrm_setting['domain']['dateformatDatetime'] = '%E%f %B %Y %H:%M';
+$civicrm_setting['domain']['dateformatFull'] = '%E%f %B %Y';
+$civicrm_setting['domain']['dateformatPartial'] = '%B %Y';
+$civicrm_setting['domain']['dateformatYear'] = '%Y';
+$civicrm_setting['domain']['dateformatTime'] = '%H:%M';
+$civicrm_setting['domain']['dateInputFormat'] = 'dd/mm/yy';
+$civicrm_setting['domain']['timeInputFormat'] = '2';
+$civicrm_setting['domain']['dateformatshortdate'] = '%d/%m/%Y';
+$civicrm_setting['domain']['dateformatFinancialBatch'] = '%d/%m/%Y';
+
+// display preferences
+$civicrm_setting['domain']['empoweredBy'] = 0;
+$civicrm_setting['domain']['contact_summary_tab_counts'] = 0;
+$civicrm_setting['domain']['contact_edit_options'] = [1, 2, 3, 4, 6, 7, 8, 11, 12, 14, 15, 16, 17];
