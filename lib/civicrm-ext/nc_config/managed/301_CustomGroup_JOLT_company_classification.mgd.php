@@ -1,0 +1,145 @@
+<?php
+use CRM_NcConfig_ExtensionUtil as E;
+
+return [
+  [
+    'name' => 'CustomGroup_JOLT_company_classification',
+    'entity' => 'CustomGroup',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
+    'params' => [
+      'version' => 4,
+      'values' => [
+        'name' => 'JOLT_company_classification',
+        'title' => E::ts('Company — classification'),
+        'extends' => 'Organization',
+        'extends_entity_column_value' => ['EIC_Awardee', 'Investor'],
+        'weight' => 38,
+        'collapse_adv_display' => TRUE,
+        'table_name' => "civicrm_value_srm_jolt_company_classification",
+      ],
+      'match' => ['name'],
+    ],
+  ],
+  [
+    'name' => 'CustomGroup_JOLT_company_classification_CustomField_eic_jolt_industries',
+    'entity' => 'CustomField',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
+    'params' => [
+      'version' => 4,
+      'values' => [
+        'custom_group_id.name' => 'JOLT_company_classification',
+        'name' => 'eic_jolt_industries',
+        'label' => E::ts('Industries'),
+        'data_type:name' => 'Note',
+        'html_type:name' => 'Rich Text Editor',
+        'help_pre' => E::ts('Industry taxonomy (multi-label)'),
+        'note_columns' => 60,
+        'note_rows' => 4,
+        "column_name" => "industries",
+      ],
+      'match' => [
+        'name',
+        'custom_group_id',
+      ],
+    ],
+  ],
+  [
+    'name' => 'CustomGroup_JOLT_company_classification_CustomField_eic_jolt_primaryIndustry',
+    'entity' => 'CustomField',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
+    'params' => [
+      'version' => 4,
+      'values' => [
+        'custom_group_id.name' => 'JOLT_company_classification',
+        'name' => 'eic_jolt_primaryIndustry',
+        'label' => E::ts('Primary Industry'),
+        'data_type:name' => 'Alphanumeric',
+        'html_type:name' => 'Single-line input field (text or numeric)',
+        'help_pre' => E::ts('Main industry'),
+        'text_length' => 1024,
+        'note_columns' => 60,
+        'note_rows' => 4,
+        "column_name" => "primaryIndustry",
+      ],
+      'match' => [
+        'name',
+        'custom_group_id',
+      ],
+    ],
+  ],
+  [
+    'name' => 'CustomGroup_JOLT_company_classification_CustomField_eic_jolt_specialities',
+    'entity' => 'CustomField',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
+    'params' => [
+      'version' => 4,
+      'values' => [
+        'custom_group_id.name' => 'JOLT_company_classification',
+        'name' => 'eic_jolt_specialities',
+        'label' => E::ts('Specialities'),
+        'data_type:name' => 'Note',
+        'html_type:name' => 'Rich Text Editor',
+        'help_pre' => E::ts('Sub-themes / specialisations'),
+        'note_columns' => 60,
+        'note_rows' => 4,
+        "column_name" => "specialities",
+      ],
+      'match' => [
+        'name',
+        'custom_group_id',
+      ],
+    ],
+  ],
+  [
+    'name' => 'CustomGroup_JOLT_company_classification_CustomField_eic_jolt_categories',
+    'entity' => 'CustomField',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
+    'params' => [
+      'version' => 4,
+      'values' => [
+        'custom_group_id.name' => 'JOLT_company_classification',
+        'name' => 'eic_jolt_categories',
+        'label' => E::ts('Categories'),
+        'data_type:name' => 'Note',
+        'html_type:name' => 'Rich Text Editor',
+        'help_pre' => E::ts('Curated categories'),
+        'note_columns' => 60,
+        'note_rows' => 4,
+        "column_name" => "categories",
+      ],
+      'match' => [
+        'name',
+        'custom_group_id',
+      ],
+    ],
+  ],
+  [
+    'name' => 'CustomGroup_JOLT_company_classification_CustomField_eic_jolt_technologies',
+    'entity' => 'CustomField',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
+    'params' => [
+      'version' => 4,
+      'values' => [
+        'custom_group_id.name' => 'JOLT_company_classification',
+        'name' => 'eic_jolt_technologies',
+        'label' => E::ts('Technologies'),
+        'data_type:name' => 'Note',
+        'html_type:name' => 'Rich Text Editor',
+        'help_pre' => E::ts('Technology tags'),
+        'note_columns' => 60,
+        'note_rows' => 4,
+        "column_name" => "technologies",
+      ],
+      'match' => [
+        'name',
+        'custom_group_id',
+      ],
+    ],
+  ],
+];
